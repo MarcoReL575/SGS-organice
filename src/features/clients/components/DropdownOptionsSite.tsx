@@ -1,30 +1,33 @@
 'use client'
 
 import { DropdownMenuButton } from '@/src/shared/components/DropdownMenuButton'
+import { useModalStore } from '@/src/shared/store/useModalStore';
 import { VariantButton } from '@/src/shared/types/types';
 import { IconEdit, IconTrash } from '@tabler/icons-react';
+import { SiteInfoDelete } from '../types/clientsTypes';
 
 interface Props {
-    id: string;
+    infoSite: SiteInfoDelete;
 }
 
-export default function DropdownOptionsSite({ id }: Props) {
+export default function DropdownOptionsSite({ infoSite }: Props) {
 
+    const { setOpen } = useModalStore();
     const handleOpenModalDeleteSite = ()=> {
-
+        setOpen('modalDeleteSite', infoSite);        
     }
 
     const options = [
         {
             label: 'Editar',
             icon: <IconEdit />,
-            href: `/dashboard/clientes-sitios/KioskoTech/${id}/editar`,
+            href: `/dashboard/clientes-sitios/KioskoTech/${infoSite.id}/editar`,
         },
         {
             label: 'Eliminar',
             icon: <IconTrash />,
             variant: 'destructive' as VariantButton,
-            onCLick: ()=> handleOpenModalDeleteSite,
+            onCLick: handleOpenModalDeleteSite,
         },
 
     ]
