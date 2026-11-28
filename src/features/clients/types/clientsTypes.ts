@@ -7,6 +7,10 @@ export type ClientSelect = typeof clients.$inferSelect;
 export type SiteInsert = typeof clientSites.$inferInsert;
 export type SiteSelect = typeof clientSites.$inferSelect;
 
+export type SiteInfoDelete = {
+    id: string;
+    slug: string;
+}
 
 export type SiteInfo = {
     id: string;
