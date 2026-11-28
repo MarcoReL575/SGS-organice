@@ -4,6 +4,7 @@ import { clientRepository, IClientRepository } from "./clientRepository"
 import { Role } from "../../auth/lib/session";
 import { safeParse, User } from "better-auth";
 import { siteClientSchema } from "../schemas/clientSchemas";
+import { user } from "@/src/db";
 
 class ClientService {
     constructor(
@@ -146,6 +147,20 @@ class ClientService {
             return { success: true, message: 'El sitio/sucursal fue eliminada' }
         } catch (error) {
             return { success: false, message: 'Hubo un error al eliminar el sitio/sucursal' }
+        }
+    }
+
+    async recoverSite(userRole: Role, siteId: string) {
+        if(userRole !== 'supervisor') return { success: false, message:'El usuario no tiene los permisos necesarios' }
+
+        try {
+            const { success, message, site } = await this.getSite(siteId);
+            if(!site || !success) return { success, message }
+
+            await this.clientRepository.setRecoverSite(siteId);
+            return { success: true, message: 'El sitio/sucursal se ha recuperado' }
+        } catch (error) {
+            return { success: false, message: 'Hubo un error al recuperar al cliente' }
         }
     }
 }

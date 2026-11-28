@@ -4,6 +4,7 @@ import { IconMapPin } from '@tabler/icons-react';
 import DropdownOptionsSite from './DropdownOptionsSite';
 import { estadosMexico } from '@/src/shared/db/listStates';
 import { clsx } from 'cn';
+import ButtonRecoverSites from './ButtonRecoverSites';
 
 interface Props {
     site: SiteInfo;
@@ -24,7 +25,11 @@ export default function CardSite({ site }: Props) {
                     <p className='text-xl font-bold'>{site.name}</p>
                 </CardDescription>
                 <CardAction>
-                    <DropdownOptionsSite infoSite={infoSite} />
+                    {
+                        site.status === 'active'
+                            ?   <DropdownOptionsSite infoSite={infoSite} />
+                            :   <ButtonRecoverSites site={infoSite} />
+                    }
                 </CardAction>
             </CardHeader>
             <CardContent className='flex flex-col space-y-2'>
