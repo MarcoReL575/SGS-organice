@@ -21,9 +21,9 @@ async function ContentPage({ params }: Props) {
             <header className="flex flex-col space-y-4">
                 <div className="flex items-center justify-between">
                     <ButtonBack url="/dashboard/clientes-sitios"/>
-                    <ButtonAddSiteClient slug={slug} />
+                    <ButtonAddSiteClient slug={`/dashboard/clientes-sitios/${slug}/agregar`} />
                 </div>
-                <h1 className="text-3xl font-semibold flex">Sitios del cliente 
+                <h1 className="text-3xl font-semibold flex">Sitios del cliente
                     <span className="px-2 text-blue-600 font-bold">{slug}</span>
                 </h1>
             </header>

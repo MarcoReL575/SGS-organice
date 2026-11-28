@@ -134,6 +134,20 @@ class ClientService {
             return { success: false, message: 'Error al actualizar los datos' }
         }
     }
+
+    async deleteSite(userRole: Role, siteId: string) {
+        if(userRole !== 'supervisor') return { success: false, message:'El usuario no tiene los permisos necesarios' }
+
+        try {
+            const { success, site, message } = await this.getSite(siteId);
+            if(!success || !site.id) return { success, message };
+
+            await this.clientRepository.setDeleteSite(siteId);
+            return { success: true, message: 'El sitio/sucursal fue eliminada' }
+        } catch (error) {
+            return { success: false, message: 'Hubo un error al eliminar el sitio/sucursal' }
+        }
+    }
 }
 
 export const clientService = new ClientService(clientRepository)

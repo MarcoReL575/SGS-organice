@@ -15,6 +15,7 @@ export type IClientRepository = {
     selectClientSites(clientId: string): Promise<SiteInfo[]>;
     selectSiteById(siteId: string): Promise<SiteSelect>;
     setUpdateSite(siteInfo: SiteInsert, siteId: string): Promise<void>;
+    setDeleteSite(siteId: string): Promise<void>;
 }
 
 class ClientRepository implements IClientRepository {
@@ -141,6 +142,16 @@ class ClientRepository implements IClientRepository {
                 state,
                 city,
                 postalCode
+            })
+            .where(eq(clientSites.id, siteId))
+    }
+
+    async setDeleteSite(siteId: string): Promise<void> {
+        await db
+            .update(clientSites)
+            .set({
+                status: 'inactive',
+                updateddAt: new Date()
             })
             .where(eq(clientSites.id, siteId))
     }

@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 
-export type ModalType = 'modalDeleteUser' | 'modalDeleteClient' | null
+export type ModalType = 'modalDeleteUser' | 'modalDeleteClient' | 'modalDeleteSite' | null
 
 interface ModalStore {
     type: ModalType;

@@ -3,6 +3,7 @@ import { SiteInfo } from '../types/clientsTypes'
 import { IconMapPin } from '@tabler/icons-react';
 import DropdownOptionsSite from './DropdownOptionsSite';
 import { estadosMexico } from '@/src/shared/db/listStates';
+import { clsx } from 'cn';
 
 interface Props {
     site: SiteInfo;
@@ -11,16 +12,19 @@ interface Props {
 export default function CardSite({ site }: Props) {
 
     const state = estadosMexico.find((state)=> state.clave === site.state);
-
+    const infoSite = {
+        id: site.id,
+        slug: site.client?.name!
+    }
     return (
-        <Card>
+        <Card className={clsx(site.status === 'inactive' && 'text-gray-400')}>
             <CardHeader>
                 <CardTitle>ID: {site.affiliationNumber}</CardTitle>
                 <CardDescription>
                     <p className='text-xl font-bold'>{site.name}</p>
                 </CardDescription>
                 <CardAction>
-                    <DropdownOptionsSite id={site.id} />
+                    <DropdownOptionsSite infoSite={infoSite} />
                 </CardAction>
             </CardHeader>
             <CardContent className='flex flex-col space-y-2'>
