@@ -9,7 +9,7 @@ interface Props {
 
 export default function ButtonAddSiteClient({ slug }: Props) {
   return (
-    <Link href={`/dashboard/clientes-sitios/${slug}/agregar`}>
+    <Link href={slug as Route}>
         <Button className='bg-green-500 hover:bg-green-400 text-white duration-300 transition-all'>
             <IconCirclePlus />
             Agregar Nuevo Sitio
