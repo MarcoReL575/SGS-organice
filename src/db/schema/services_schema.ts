@@ -18,21 +18,16 @@ export const serviceStatusEnum = pgEnum("service_status", [
 export const services = pgTable("services", {
     id: uuid("id").defaultRandom().primaryKey(),
 
-    // Folio único del servicio (AR)
-    folio: varchar("folio", { length: 30 }).notNull(),
-
     // Relaciones con cliente y ubicación
     clientId: uuid("client_id").notNull().references(() => clients.id, { onDelete: "restrict" }),
     siteId: uuid("site_id").notNull().references(() => clientSites.id, { onDelete: "restrict" }),
+    idc: text('ingeniero_asignado').references(()=> user.id),
 
     // Tipo de servicio: instalación, mantenimiento, etc.
     serviceType: varchar("service_type", { length: 100 }).notNull(),
 
     // Programación
     scheduledAt: timestamp("scheduled_at", { withTimezone: true, mode: "date" }).notNull(),
-
-    // Información adicional
-    description: text("description"),
 
     status: serviceStatusEnum("status").notNull().default("asignado"),
 

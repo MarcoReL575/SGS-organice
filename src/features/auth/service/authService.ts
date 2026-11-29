@@ -89,11 +89,11 @@ class AuthService {
     async selectAllUsers(email: string) {
         try {
             const userHasAdmin = await this.userExists(email);
-            if(userHasAdmin.user.role !== 'admin') {
-                return { success: false, message: 'El usuario no tiene los permisos necesarios', users: {} as UserSelect[] }
+            if(userHasAdmin.user.role === 'admin' || userHasAdmin.user.role === 'supervisor' ) {
+                const usersList = await this.authRepository.selectAllUsers();
+                return { success: true, message: '', users: usersList }
             }
-            const usersList = await this.authRepository.selectAllUsers();
-            return { success: true, message: '', users: usersList }
+            return { success: false, message: 'El usuario no tiene los permisos necesarios', users: {} as UserSelect[] }
         } catch (error) {
             return { success: false, message: 'El usuario no tiene los permisos necesarios', users: {} as UserSelect[] }
         }

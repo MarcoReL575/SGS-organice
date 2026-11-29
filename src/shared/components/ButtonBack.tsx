@@ -2,18 +2,32 @@ import React from 'react'
 import { Button } from './ui/button'
 import Link from 'next/link'
 import { Route } from 'next'
-import { IconArrowLeft } from '@tabler/icons-react'
+import { IconArrowLeft, IconCirclePlus } from '@tabler/icons-react'
+import { clsx } from 'cn'
 
 interface Props {
-    url: string
+  url: string;
+  type?: 'redirigir'
+  name: string
 }
 
-export default function ButtonBack({ url }: Props) {
+export default function ButtonBack({ url, type, name }: Props) {
   return (
     <Link href={url as Route} className='w-fit'>
-        <Button className=' text-white bg-black hover:bg-black/70 duration-300 transition-all'>
-            <IconArrowLeft />
-            Regresar
+        <Button className={clsx('flex items-center text-white duration-300 transition-all', 
+          type === 'redirigir' ? 'bg-green-500 hover:bg-green/70' : 'bg-black hover:bg-black/70'
+        )}>
+            {
+              type === 'redirigir'
+                ? <>
+                    <IconCirclePlus />
+                    {name}
+                  </>
+                : <>
+                    <IconArrowLeft />
+                    Regresar
+                  </>
+            }
         </Button>
     </Link>
   )
