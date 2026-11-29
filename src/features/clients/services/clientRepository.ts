@@ -12,6 +12,7 @@ export type IClientRepository = {
     setRecoverClient(clientId: string): Promise<void>;
     updateClient(infoClient:ClientInsert, clientId: string): Promise<void>;
     insertSite(siteInfo: SiteInsert): Promise<void>;
+    selectAllSites(): Promise<SiteSelect[]>;
     selectClientSites(clientId: string): Promise<SiteInfo[]>;
     selectSiteById(siteId: string): Promise<SiteSelect>;
     setUpdateSite(siteInfo: SiteInsert, siteId: string): Promise<void>;
@@ -165,6 +166,13 @@ class ClientRepository implements IClientRepository {
                 updateddAt: new Date()
             })
             .where(eq(clientSites.id, siteId))
+    }
+
+    async selectAllSites(): Promise<SiteSelect[]> {
+        return await db
+            .select()
+            .from(clientSites)
+            .orderBy(asc(clientSites.name))
     }
 }
 

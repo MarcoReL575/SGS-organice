@@ -2,9 +2,7 @@ import { requireAuth } from "@/src/lib/session";
 import { ClientInsert, ClientSelect, SiteInfo, SiteInsert, SiteSelect } from "../types/clientsTypes"
 import { clientRepository, IClientRepository } from "./clientRepository"
 import { Role } from "../../auth/lib/session";
-import { safeParse, User } from "better-auth";
 import { siteClientSchema } from "../schemas/clientSchemas";
-import { user } from "@/src/db";
 
 class ClientService {
     constructor(
@@ -161,6 +159,16 @@ class ClientService {
             return { success: true, message: 'El sitio/sucursal se ha recuperado' }
         } catch (error) {
             return { success: false, message: 'Hubo un error al recuperar al cliente' }
+        }
+    }
+
+    async getAllSites(userRole: Role) {
+        if(userRole !== 'supervisor') return { success: false, message:'El usuario no tiene los permisos necesarios', sitesList: {} as SiteSelect[] }
+        try {
+            const sitesList = await this.clientRepository.selectAllSites();
+            return { success: true, message: '', sitesList }
+        } catch (error) {
+            return { success: false, message:'Hubo un error al obtener los sitios', sitesList: {} as SiteSelect[] }
         }
     }
 }
