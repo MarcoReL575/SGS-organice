@@ -94,7 +94,7 @@ export default function FormService({ engineers, clients, sites }: Props) {
 
         <FormLabel>Asignar Ingeniero</FormLabel>
         <select
-            {...register('service_engineer')}
+            {...register('idc')}
             className="border p-2 rounded-lg"
         >
             <option value=''>--Elige una opción--</option>
@@ -104,7 +104,7 @@ export default function FormService({ engineers, clients, sites }: Props) {
                 ))
             }
         </select>
-        { errors.service_engineer && <FormError>{errors.service_engineer.message}</FormError> }
+        { errors.idc && <FormError>{errors.idc.message}</FormError> }
 
         <FormLabel>Agrega fecha de cita</FormLabel>
         <FormInput {...register('scheduledDate')} type="date" />
