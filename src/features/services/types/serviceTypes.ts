@@ -6,4 +6,39 @@ import { ServiceSchema } from "../schema/serviceSchemas";
 export type ServicioSelect = typeof services.$inferSelect;
 export type ServicioInsert = typeof services.$inferInsert;
 
-export type ServiceForm = z.infer< typeof ServiceSchema >
+export type ServiceForm = z.infer< typeof ServiceSchema >;
+
+export type ServiceStatus = "asignado" | "aceptado" | "en_transito" | "en_sitio" | "pendiente" | "en_revision" | "correccion" | "finalizado" | "cancelado";
+
+export type ServiceInfo = {
+    id: string;
+    createdAt: Date;
+    updatedAt: Date;
+    status: string;
+    clientId: string;
+    siteId: string;
+    idc: string | null;
+    serviceType: string;
+    scheduledAt: Date;
+    createdByUser: string;
+    cancelledAt: Date | null;
+    cancelledByUser: string | null;
+    cancellationReason: string | null;
+    client: {
+        name: string;
+    } | null;
+    engenieer: {
+        name: string;
+    } | null;
+    site: {
+        name: string;
+        status: "active" | "inactive";
+        createdAt: Date;
+        affiliationNumber: string | null;
+        street: string;
+        exteriorNumber: string | null;
+        city: string;
+        state: string;
+        postalCode: string | null;
+    } | null;
+}
