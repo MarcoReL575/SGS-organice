@@ -8,10 +8,10 @@ import { clsx } from 'cn'
 interface Props {
   url: string;
   type?: 'redirigir'
-  name: string
+  name?: string
 }
 
-export default function ButtonBack({ url, type, name }: Props) {
+export default function ButtonBack({ url, type, name = 'Regresar' }: Props) {
   return (
     <Link href={url as Route} className='w-fit'>
         <Button className={clsx('flex items-center text-white duration-300 transition-all', 

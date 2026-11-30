@@ -16,7 +16,7 @@ export const clientsRelations = defineRelations(schema, (r) => ({
             from: r.clientSites.clientId,
             to: r.clients.id,
         }),
-    services: r.many.services(),
+        services: r.many.services(),
     },
     services: {
         client: r.one.clients({
@@ -24,12 +24,16 @@ export const clientsRelations = defineRelations(schema, (r) => ({
             to: r.clients.id,
         }),
         site: r.one.clientSites({
-        from: r.services.siteId,
-        to:  r.clientSites.id,
+            from: r.services.siteId,
+            to:  r.clientSites.id,
         }),
         createdBy: r.one.user({
             from: r.services.createdByUser,
             to: r.user.id,
         }),
+        engenieer: r.one.user({
+            from: r.services.idc,
+            to: r.user.id,
+        })
     },
 }));
