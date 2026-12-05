@@ -8,6 +8,7 @@ import { TablePagination } from '@/src/shared/components/table/TablePagination';
 import { Card, CardHeader, CardTitle, CardDescription, CardAction, CardContent, CardFooter } from '@/src/shared/components/ui/card';
 import { clsx } from 'cn';
 import { format } from "date-fns";
+import DropdownOptionsServices from './DropdownOptionsServices';
 
 interface Props {
     services: ServiceInfo[];
@@ -72,6 +73,15 @@ export default function TableServices({ services }: Props) {
         columnHelper.accessor('engenieer.name', {
             header: () => <span>Ingeniero asignado</span>,
             cell: (info) => info.getValue(),
+        }),
+        columnHelper.accessor('id', {
+            header: () => <span>Opciones</span>,
+            cell: (info) => {
+                const id = info.getValue();
+                return (
+                    <DropdownOptionsServices serviceId={id} />
+                )
+            }
         }),
     ];
 
