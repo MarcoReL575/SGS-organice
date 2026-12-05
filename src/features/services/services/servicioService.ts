@@ -1,7 +1,6 @@
-import { requireAuth } from "@/src/lib/session";
 import { Role } from "../../auth/lib/session"
 import { ServiceInsertSchema } from "../schema/serviceSchemas";
-import { ServiceForm, ServiceInfo, ServicioInsert } from "../types/serviceTypes"
+import { ServiceForm, ServiceInfo, ServicioInsert, ServicioSelect } from "../types/serviceTypes"
 import { IServicioRepository, servicioRepository } from "./servicioRepository"
 
 class ServicioService {
@@ -20,7 +19,6 @@ class ServicioService {
             scheduledAt,
             createdByUser: userId
         }
-        console.log({service})
         try {
             const { success, data, error } = ServiceInsertSchema.safeParse(service);
             if(!success) return { success, message: 'Error de validación de datos' };
@@ -32,6 +30,31 @@ class ServicioService {
         }
     }
 
+    async editService(userRole: Role, userId: string, infoService: ServiceForm, serviceId: string) {
+        if(userRole !== 'supervisor') return { success: false, message: 'El usuario no tiene los permisos necesarios' };
+        const scheduledAt = new Date(`${infoService.scheduledDate}T${infoService.scheduledTime}`);
+        const service = {
+            clientId: infoService.clientId,
+            idc: infoService.idc,
+            siteId: infoService.siteId,
+            serviceType: infoService.serviceType,
+            scheduledAt,
+            createdByUser: userId
+        }
+        try {
+            // Validar los datos con el schema de zod
+            const { success, data, error } = ServiceInsertSchema.safeParse(service);
+            if(!success) return { success, message: 'Error de validación de datos' };
+
+            // Editar 
+            await this.servicioRepository.setService(serviceId, data); 
+            return { success: true, message: 'Servicio editado correctamente' }
+        } catch (error) {
+            console.error({error});
+            return { success: false, message: 'Hubo un error al editar el servicio' }
+        }
+    }
+
     async getAllServices(userRole: Role) {
         if( userRole !== 'supervisor') return { success: false, message: 'El usuario no tiene los permisos necesarios', services: {} as ServiceInfo[] }
 
@@ -40,6 +63,17 @@ class ServicioService {
             return { success: true, message: '',  services}
         } catch (error) {
             return { success: false, message: 'Hubo un error al consultar los servicios', services: {} as ServiceInfo[] }
+        }
+    }
+
+    async getService(userRole: Role, serviceId: string) {
+        if(userRole !== 'supervisor') return { success: false, message: 'El usuario no tiene los permisos necesarios', service: {} as ServicioSelect }
+
+        try {
+            const service = await this.servicioRepository.selectService(serviceId);
+            return { success: true, message: '', service }
+        } catch (error) {
+            return { success: false, message: 'Hubo un error al traer la información del servicio', service: {} as ServicioSelect }
         }
     }
 }

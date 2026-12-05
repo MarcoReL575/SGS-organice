@@ -1,10 +1,13 @@
 import { db } from "@/src";
 import { ServiceInfo, ServiceStatus, ServicioInsert, ServicioSelect } from "../types/serviceTypes";
 import { services } from "@/src/db";
+import { eq } from "drizzle-orm";
 
 export interface IServicioRepository {
     addService(service: ServicioInsert): Promise< void >;
-    selectAllService(): Promise<ServiceInfo[]>
+    selectAllService(): Promise<ServiceInfo[]>;
+    selectService(serviceId: string): Promise<ServicioSelect>;
+    setService(serviceId: string, service: ServicioInsert): Promise<void>;
 }
 
 class ServicioRepository implements IServicioRepository {
@@ -54,6 +57,27 @@ class ServicioRepository implements IServicioRepository {
             }
         });
         return service;
+    }
+
+    async selectService(serviceId: string): Promise<ServicioSelect> {
+        const [service] = await db
+            .select()
+            .from(services)
+            .where(eq(services.id, serviceId))
+        return service;
+    }
+
+    async setService(serviceId: string, service: ServicioInsert): Promise<void> {
+        const { clientId, scheduledAt, serviceType, siteId,  } = service;
+        await db
+            .update(services)
+            .set({
+                clientId,
+                scheduledAt,
+                serviceType,
+                siteId
+            })
+            .where(eq(services.id, serviceId))
     }
 }
 
