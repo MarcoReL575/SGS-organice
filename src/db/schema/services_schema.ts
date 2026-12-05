@@ -1,4 +1,4 @@
-import { pgEnum, pgTable, text, timestamp, uuid, varchar } from "drizzle-orm/pg-core";
+import { boolean, pgEnum, pgTable, text, timestamp, uuid, varchar } from "drizzle-orm/pg-core";
 import { clients } from "./client-schema";
 import { clientSites } from "./client-sites";
 import { user } from "./auth-schema";
@@ -15,6 +15,11 @@ export const serviceStatusEnum = pgEnum("service_status", [
     "cancelado",
 ]);
 
+export const serviceActiveEnum = pgEnum("service_active", [
+    "active",
+    "inactive",
+]);
+
 export const services = pgTable("services", {
     id: uuid("id").defaultRandom().primaryKey(),
 
@@ -22,6 +27,7 @@ export const services = pgTable("services", {
     clientId: uuid("client_id").notNull().references(() => clients.id, { onDelete: "restrict" }),
     siteId: uuid("site_id").notNull().references(() => clientSites.id, { onDelete: "restrict" }),
     idc: text('ingeniero_asignado').references(()=> user.id),
+    isActive: serviceActiveEnum('isActive').notNull().default("active"),
 
     // Tipo de servicio: instalación, mantenimiento, etc.
     serviceType: varchar("service_type", { length: 100 }).notNull(),
