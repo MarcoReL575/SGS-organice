@@ -8,6 +8,8 @@ export interface IServicioRepository {
     selectAllService(): Promise<ServiceInfo[]>;
     selectService(serviceId: string): Promise<ServicioSelect>;
     setService(serviceId: string, service: ServicioInsert): Promise<void>;
+    setDeleteService(serviceId: string): Promise<void>;
+    setRecoverService(serviceId: string): Promise<void>;
 }
 
 class ServicioRepository implements IServicioRepository {
@@ -53,6 +55,7 @@ class ServicioRepository implements IServicioRepository {
                 }
             },
             orderBy: {
+                isActive: 'asc',
                 scheduledAt: "asc"
             }
         });
@@ -76,6 +79,24 @@ class ServicioRepository implements IServicioRepository {
                 scheduledAt,
                 serviceType,
                 siteId
+            })
+            .where(eq(services.id, serviceId))
+    }
+
+    async setDeleteService(serviceId: string): Promise<void> {
+        await db
+            .update(services)
+            .set({
+                isActive: 'inactive',
+            })
+            .where(eq(services.id, serviceId))
+    }
+
+    async setRecoverService(serviceId: string): Promise<void> {
+        await db
+            .update(services)
+            .set({
+                isActive: 'active'
             })
             .where(eq(services.id, serviceId))
     }

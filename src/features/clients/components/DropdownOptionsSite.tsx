@@ -22,6 +22,7 @@ export default function DropdownOptionsSite({ infoSite }: Props) {
             label: 'Editar',
             icon: <IconEdit />,
             href: `/dashboard/clientes-sitios/KioskoTech/${infoSite.id}/editar`,
+            variant: 'edit' as VariantButton,
         },
         {
             label: 'Eliminar',

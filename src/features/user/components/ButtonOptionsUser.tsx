@@ -6,6 +6,7 @@ import { IconDotsVertical, IconEdit, IconTrash } from "@tabler/icons-react"
 import Link from "next/link"
 import { useModalStore } from "@/src/shared/store/useModalStore"
 import { DropdownMenuButton } from "@/src/shared/components/DropdownMenuButton"
+import { VariantButton } from "@/src/shared/types/types"
 
 interface Props {
     userId: string;
@@ -25,7 +26,8 @@ export function ButtonOptionsUser({ userId, linkToEdit }: Props) {
                 {
                     label: 'Editar',
                     icon: <IconEdit />,
-                    href: linkToEdit
+                    href: linkToEdit,
+                    variant: 'edit' as VariantButton
                 },
                 {
                     label: 'Eliminar',

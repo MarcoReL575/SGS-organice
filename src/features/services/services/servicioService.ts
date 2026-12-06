@@ -76,6 +76,26 @@ class ServicioService {
             return { success: false, message: 'Hubo un error al traer la información del servicio', service: {} as ServicioSelect }
         }
     }
+
+    async deleteService(userRole: Role, serviceId: string) {
+        if(userRole !== 'supervisor') return { success: false, message: 'El usuario no tiene los permisos necesarios' }
+        try {   
+            await this.servicioRepository.setDeleteService(serviceId);
+            return { success: true, message: 'El servicio fue eliminado' }
+        } catch (error) {
+            return { success: false, message: 'Hubo un error al eliminar el servicio' } 
+        }
+    }
+
+    async recoverService(userRole: Role, serviceId: string) {
+        if(userRole !== 'supervisor') return { success: false, message: 'El usuario no tiene los permisos necesarios' };
+        try {   
+            await this.servicioRepository.setRecoverService(serviceId);
+            return { success: true, message: 'Servicio recuperado' }
+        } catch (error) {
+            return { success: false, message: 'Hubo un error al recuperar el servicio' } 
+        }
+    }
 }
 
 export const servicioService = new ServicioService(servicioRepository)

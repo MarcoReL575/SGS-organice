@@ -7,6 +7,7 @@ import Link from "next/link"
 import { Route } from "next"
 import { ReactNode } from "react"
 import { VariantButton } from "../types/types"
+import { clsx } from "cn"
 
 interface DropdownMenuOptions {
     label: string;
@@ -32,11 +33,11 @@ export function DropdownMenuButton({ options, align }: Props) {
                         <DropdownMenuItem
                             key={`${option.label}-${index}`}
                             disabled={option.disabled}
-                            className={`duration-300 transition-all cursor-pointer
-                            ${option.variant === 'destructive'
-                                ? "hover:text-red-500"
-                                : "hover:text-blue-500"
-                            }`}
+                            className={clsx('duration-300 transition-all cursor-pointer hover:font-semibold',
+                                option.variant === 'destructive' && "hover:text-red-500",
+                                option.variant === 'recover' && "hover:text-green-500",
+                                option.variant === 'edit' && "hover:text-blue-500",
+                            )}
                             onClick={option.href ? undefined : option.onCLick}
                         >
                             {option.href 

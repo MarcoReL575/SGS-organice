@@ -9,6 +9,7 @@ import { Card, CardHeader, CardTitle, CardDescription, CardAction, CardContent, 
 import { clsx } from 'cn';
 import { format } from "date-fns";
 import DropdownOptionsServices from './DropdownOptionsServices';
+import ButtonRecoverService from './ButtonRecoverService';
 
 interface Props {
     services: ServiceInfo[];
@@ -78,8 +79,15 @@ export default function TableServices({ services }: Props) {
             header: () => <span>Opciones</span>,
             cell: (info) => {
                 const id = info.getValue();
+                const isActive = info.row.original.isActive
                 return (
-                    <DropdownOptionsServices serviceId={id} />
+                    <>
+                        {
+                            isActive === 'active' 
+                                ?   <DropdownOptionsServices serviceId={id} />
+                                :   <ButtonRecoverService serviceId={id} />
+                        }
+                    </>
                 )
             }
         }),
@@ -112,6 +120,13 @@ export default function TableServices({ services }: Props) {
                     table={table}
                     columnsLength={columns.length}
                     noResultsMessage="No se encontraron servicios relacionados."
+                    getRowClassName={(row) =>
+                        clsx(
+                            row.original.isActive === 'active'
+                                ? 'transition-opacity'
+                                : 'opacity-30 transition-opacity'
+                        )
+                    }
                 />
             </CardContent>
             <CardFooter>
