@@ -1,2 +1,2 @@
 
-export type VariantButton = 'default' | 'destructive';
+export type VariantButton = 'default' | 'destructive' | 'recover' | 'edit';

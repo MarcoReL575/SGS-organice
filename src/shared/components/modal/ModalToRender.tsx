@@ -4,11 +4,13 @@ import ModalDeleteClient from '@/src/features/clients/components/ModalDeleteClie
 import ModalDeleteUser from '@/src/features/user/components/ModalDeleteUser'
 import { useModalStore } from '../../store/useModalStore';
 import ModalDeleteSite from '@/src/features/clients/components/ModalDeleteSite';
+import ModalDeleteService from '@/src/features/services/components/ModalDeleteService';
 
 const modalObject: any = {
     modalDeleteUser: ModalDeleteUser,
     modalDeleteClient: ModalDeleteClient,
     modalDeleteSite: ModalDeleteSite,
+    modalDeleteService: ModalDeleteService,
 };
 
 export default function ModalRender() {
