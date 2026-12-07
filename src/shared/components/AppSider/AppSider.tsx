@@ -1,6 +1,6 @@
 "use client"
 
-import { IconLayoutDashboard,IconUserCircle } from "@tabler/icons-react"
+import { IconClipboardList, IconHome, IconLayoutDashboard,IconUserCircle } from "@tabler/icons-react"
 import { Sidebar, SidebarContent, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem } from "../ui/sidebar"
 import { NavMain } from "./NavMain"
 import Link from "next/link"
@@ -19,10 +19,9 @@ const menuItems = {
     { title: "Historial", url: "/dashboard/historial", icon: IconUserCircle, role: 'supervisor'  },
   ],
   ingeniero: [
-    { title: "Dashboard", url: "/dashboard/home", icon: IconUserCircle, role: 'ingeniero'  },
-    { title: "Servicios Nuevos", url: "/dashboard/nuevos", icon: IconUserCircle, role: 'ingeniero'  },
-    { title: "Servicios Abiertos", url: "/dashboard/abiertos", icon: IconUserCircle, role: 'ingeniero'  },
-    { title: "Servicios Cerrados", url: "/dashboard/cerrados", icon: IconUserCircle, role: 'ingeniero'  },
+    { title: "Dashboard", url: "/dashboard/home", icon: IconHome, role: 'ingeniero'  },
+    { title: "Servicios", url: "/dashboard/servicios", icon: IconClipboardList, role: 'ingeniero'  },
+    { title: "Mi Perfil", url: "/dashboard/abiertos", icon: IconUserCircle, role: 'ingeniero'  },
   ],
 };
 
