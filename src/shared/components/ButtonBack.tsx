@@ -11,14 +11,14 @@ interface Props {
   name?: string
 }
 
-export default function ButtonBack({ url, type, name = 'Regresar' }: Props) {
+export default function ButtonBack({ url, type, name }: Props) {
   return (
     <Link href={url as Route} className='w-fit'>
         <Button className={clsx('flex items-center text-white duration-300 transition-all', 
           type === 'redirigir' ? 'bg-green-500 hover:bg-green/70' : 'bg-black hover:bg-black/70'
         )}>
             {
-              type === 'redirigir'
+              name
                 ? <>
                     <IconCirclePlus />
                     {name}

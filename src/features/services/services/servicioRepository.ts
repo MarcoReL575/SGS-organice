@@ -10,6 +10,8 @@ export interface IServicioRepository {
     setService(serviceId: string, service: ServicioInsert): Promise<void>;
     setDeleteService(serviceId: string): Promise<void>;
     setRecoverService(serviceId: string): Promise<void>;
+    selectServicesByEngineer(userId: string): Promise< ServiceInfo[] >;
+    setStatusService(serviceId: string, statusService: string): Promise<void>;
 }
 
 class ServicioRepository implements IServicioRepository {
@@ -99,6 +101,54 @@ class ServicioRepository implements IServicioRepository {
                 isActive: 'active'
             })
             .where(eq(services.id, serviceId))
+    }
+
+    async selectServicesByEngineer(userId: string): Promise< ServiceInfo[] > {
+        const serviceList = await db.query.services.findMany({
+            with: {
+                client: {
+                    columns: {
+                        name: true,
+                    },
+                },
+                site: {
+                    columns: {
+                        name: true,
+                        status: true,
+                        street: true,
+                        state: true,
+                        city: true,
+                        postalCode: true,
+                        affiliationNumber: true,
+                        exteriorNumber: true,
+                        createdAt: true
+                    }
+                },
+                engenieer: {
+                    columns: {
+                        name: true
+                    }
+                }
+            },
+            where: {
+                idc: userId,
+                isActive: 'active',
+            },
+            orderBy: {
+                scheduledAt: "asc"
+            }
+        })
+        return serviceList
+    }
+
+    async setStatusService(serviceId: string, statusService: string): Promise<void> {
+        await db
+            .update(services)
+            .set({
+                status: statusService as ServiceStatus
+            })
+            .where(eq(services.id, serviceId))
+        
     }
 }
 
