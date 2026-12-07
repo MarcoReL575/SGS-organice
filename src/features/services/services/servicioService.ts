@@ -96,6 +96,24 @@ class ServicioService {
             return { success: false, message: 'Hubo un error al recuperar el servicio' } 
         }
     }
+
+    async getServicesByEngineer(userId: string) {
+        try {
+            const services = await this.servicioRepository.selectServicesByEngineer(userId);
+            return { success: false, message: '',  services}
+        } catch (error) {
+            return { success: false, message: 'Hubo un error al obtener los servicios',  services: [] as ServiceInfo[]}
+        }
+    }
+
+    async setStatusService(serviceId: string, statusService: string) {
+        try {
+            await this.servicioRepository.setStatusService(serviceId, statusService);
+            return { success: true, message: 'Status actualizado' } 
+        } catch (error) {
+            return { success: false, message: 'Hubo un error al actualizar el status del servicio' } 
+        }
+    }
 }
 
 export const servicioService = new ServicioService(servicioRepository)
