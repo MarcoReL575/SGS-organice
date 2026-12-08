@@ -1,6 +1,6 @@
 import { Role } from "../../auth/lib/session"
 import { ServiceInsertSchema } from "../schema/serviceSchemas";
-import { ServiceForm, ServiceInfo, ServicioInsert, ServicioSelect } from "../types/serviceTypes"
+import { SelectEvidencesImages, ServiceForm, ServiceInfo, ServicioInsert, ServicioSelect } from "../types/serviceTypes"
 import { IServicioRepository, servicioRepository } from "./servicioRepository"
 
 class ServicioService {
@@ -112,6 +112,27 @@ class ServicioService {
             return { success: true, message: 'Status actualizado' } 
         } catch (error) {
             return { success: false, message: 'Hubo un error al actualizar el status del servicio' } 
+        }
+    }
+
+    async submitImagesEvidences(files: string[], userRole: Role, serviceId: string) {
+        if(userRole !== 'ingeniero') return { success: false, message: 'El usuario no tiene permitido subir evidencias' }
+        try {
+            await Promise.all(
+                files.map(async(file)=> this.servicioRepository.addImagesEvidences(file, serviceId)) 
+            )
+           return { success: true, message: 'Los archivos se han subido' }
+        } catch (error) {
+            return { success: false, message: 'Error al subir los archivos' }
+        }
+    }
+
+    async getEvidencesImages(serviceId: string) {
+        try {
+            const evidencesImages = await this.servicioRepository.selectImages(serviceId);
+            return { success: true, message: '', evidencesImages }
+        } catch (error) {
+            return { success: false, message: 'Hubo un error al tarer las evidencias', evidencesImages: [] as SelectEvidencesImages[] }
         }
     }
 }
