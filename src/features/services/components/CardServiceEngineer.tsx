@@ -1,11 +1,12 @@
 import { ServiceInfo } from '../types/serviceTypes'
 import { serviceOptions } from '@/src/shared/db/serviceOptions';
 import { format } from 'date-fns';
-import { IconMapPin } from '@tabler/icons-react';
+import { IconClipboardList, IconImageInPicture, IconMapPin, IconSend } from '@tabler/icons-react';
 import { estadosMexico } from '@/src/shared/db/listStates';
 import { Button } from '@/src/shared/components/ui/button';
 import SelectStatusServiceEngineer from './SelectStatusServiceEngineer';
 import ButtonBack from '@/src/shared/components/ButtonBack';
+import { DropdownMenuButton } from '@/src/shared/components/DropdownMenuButton';
 
 interface Props {
     service: ServiceInfo;
@@ -15,6 +16,19 @@ export default function CardServiceEngineer({ service }: Props) {
 
     const serviceType = serviceOptions.find((type)=> type.value === service.serviceType);
     const state = estadosMexico.find((state)=> state.clave === service.site?.state);
+
+    const options = [
+        {
+            label: 'Subir Imágenes',
+            icon: <IconSend />,
+            href: `/dashboard/servicios/${service.id}/evidencias-imagenes`,
+        },
+        {
+            label: 'Documentar',
+            icon: <IconClipboardList />,
+            href: `/dashboard/servicios/${service.id}/documentar`,
+        }
+    ]
 
   return (
     <div className='border-2 rounded-lg p-4 space-y-4'>
@@ -46,10 +60,7 @@ export default function CardServiceEngineer({ service }: Props) {
         </div>
         <div className='flex items-center justify-between gap-4'>
             <SelectStatusServiceEngineer serviceId={service.id} currentStatusOption={service.status} />
-            <ButtonBack  
-                url={`/dashboard/servicios/${service.id}`}
-                name='Documentar Servicio'
-            />                
+            <DropdownMenuButton options={options} />               
         </div>
     </div>
   )
