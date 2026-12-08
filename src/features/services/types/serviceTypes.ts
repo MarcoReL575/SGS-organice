@@ -1,6 +1,9 @@
 import { services } from "@/src/db";
 import z from "zod";
 import { ServiceSchema } from "../schema/serviceSchemas";
+import { serviceEvidences } from "@/src/db/schema/service-evidences";
+import { evidencesImages } from "@/src/db/schema/evidences-images";
+
 
 
 export type ServicioSelect = typeof services.$inferSelect;
@@ -9,6 +12,13 @@ export type ServicioInsert = typeof services.$inferInsert;
 export type ServiceForm = z.infer< typeof ServiceSchema >;
 
 export type ServiceStatus = "asignado" | "aceptado" | "en_transito" | "en_sitio" | "pendiente" | "en_revision" | "correccion" | "finalizado" | "cancelado";
+
+export type SelectServiceEvidence = typeof serviceEvidences.$inferSelect;
+export type InsertServiceEvidence = typeof serviceEvidences.$inferInsert;
+
+export type SelectEvidencesImages = typeof evidencesImages.$inferSelect;
+export type InsertEvidencesImages = typeof evidencesImages.$inferInsert;
+
 
 export type ServiceInfo = {
     id: string;
