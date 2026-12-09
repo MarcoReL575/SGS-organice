@@ -1,6 +1,6 @@
 import { Role } from "../../auth/lib/session"
 import { ServiceInsertSchema } from "../schema/serviceSchemas";
-import { SelectEvidencesImages, ServiceForm, ServiceInfo, ServicioInsert, ServicioSelect } from "../types/serviceTypes"
+import { EvidenceServiceInsertForm, SelectEvidencesImages, SelectServiceEvidence, ServiceForm, ServiceInfo, ServicioInsert, ServicioSelect } from "../types/serviceTypes"
 import { IServicioRepository, servicioRepository } from "./servicioRepository"
 
 class ServicioService {
@@ -133,6 +133,35 @@ class ServicioService {
             return { success: true, message: '', evidencesImages }
         } catch (error) {
             return { success: false, message: 'Hubo un error al tarer las evidencias', evidencesImages: [] as SelectEvidencesImages[] }
+        }
+    }
+
+    async submitEvidencesService(serviceId: string, serviceInfo: EvidenceServiceInsertForm) {
+        const { clientName, comments, initDate, initTime, endTime, endDate, clientVoBo } = serviceInfo;
+        const startService =  new Date(`${serviceInfo.initDate}T${serviceInfo.initTime}`);
+        const endService =  new Date(`${serviceInfo.endDate}T${serviceInfo.endTime}`);
+        const service = {
+            clientName,
+            comments,
+            startService, 
+            endService,
+            clientVoBo,
+            serviceId
+        }
+        try {
+            await this.servicioRepository.addEvidences(service);
+            return { success: true, message: 'Las evidencias se han subido' }
+        } catch (error) {
+            return { success: false, message: 'Hubo un error al subir las evidencias' }
+        }
+    }
+
+    async getServiceEvidence(serviceId: string) {
+        try {
+            const evidences = await this.servicioRepository.selectEvidences(serviceId);
+            return { success: true, message: '', evidences }
+        } catch (error) {
+            return { success: false, message: 'Hubo un error al obetenr las evidencias', evidences: {} as SelectServiceEvidence[] }
         }
     }
 }

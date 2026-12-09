@@ -1,8 +1,9 @@
 import { db } from "@/src";
-import { SelectEvidencesImages, ServiceInfo, ServiceStatus, ServicioInsert, ServicioSelect } from "../types/serviceTypes";
+import { InsertServiceEvidence, SelectEvidencesImages, SelectServiceEvidence, ServiceInfo, ServiceStatus, ServicioInsert, ServicioSelect } from "../types/serviceTypes";
 import { services } from "@/src/db";
 import { eq } from "drizzle-orm";
 import { evidencesImages } from "@/src/db/schema/evidences-images";
+import { serviceEvidences } from "@/src/db/schema/service-evidences";
 
 export interface IServicioRepository {
     addService(service: ServicioInsert): Promise< void >;
@@ -16,6 +17,8 @@ export interface IServicioRepository {
 
     addImagesEvidences(fileName: string, serviceId: string): Promise< void >;
     selectImages(serviceId: string): Promise< SelectEvidencesImages[] >;
+    addEvidences(serviceInfo: InsertServiceEvidence): Promise< void >;
+    selectEvidences(serviceId: string): Promise< SelectServiceEvidence[] >;
 }
 
 class ServicioRepository implements IServicioRepository {
@@ -169,6 +172,27 @@ class ServicioRepository implements IServicioRepository {
             .from(evidencesImages)
             .where(eq(evidencesImages.serviceId, serviceId))
         return evidences;
+    }
+
+    async addEvidences(serviceInfo: InsertServiceEvidence): Promise<void> {
+        const { clientName, comments, startService, endService, clientVoBo, serviceId} = serviceInfo;
+        await db
+            .insert(serviceEvidences)
+            .values({
+                clientName,
+                comments,
+                startService,
+                endService,
+                clientVoBo,
+                serviceId
+            })
+    }
+
+    async selectEvidences(serviceId: string): Promise<SelectServiceEvidence[]> {
+        return await db
+            .select()
+            .from(serviceEvidences)
+            .where(eq(serviceEvidences.serviceId, serviceId))
     }
 }
 
