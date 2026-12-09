@@ -10,7 +10,7 @@ export default function SectionTabsServices() {
         { name: 'Asignado', value: 'asignado' },
         { name: 'Tránsito', value: 'en_transito' },
         { name: 'Sitio', value: 'en_sitio' },
-        { name: 'Revisión', value: 'rev' },
+        { name: 'Revisión', value: 'en_revision' },
         { name: 'Finalizados', value: 'finalizados' },
     ];
     
