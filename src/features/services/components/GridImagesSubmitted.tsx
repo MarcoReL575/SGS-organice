@@ -7,7 +7,7 @@ interface Props {
 
 export default function GridImagesSubmitted({ evidencesImages }: Props) {
   return (
-    <div className="mt-6 w-full max-w-2xl">
+    <div className="mt-6 w-full max-w-2xl bg-gray-200 p-2 rounded-lg mx-auto">
         <h2 className="mb-3 text-lg font-bold">
             {
                 evidencesImages.length > 0 
