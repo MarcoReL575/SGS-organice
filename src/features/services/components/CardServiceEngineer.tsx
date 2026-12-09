@@ -1,18 +1,23 @@
 import { ServiceInfo } from '../types/serviceTypes'
 import { serviceOptions } from '@/src/shared/db/serviceOptions';
 import { format } from 'date-fns';
-import { IconClipboardList, IconImageInPicture, IconMapPin, IconSend } from '@tabler/icons-react';
+import { IconClipboardList, IconMapPin, IconSend } from '@tabler/icons-react';
 import { estadosMexico } from '@/src/shared/db/listStates';
-import { Button } from '@/src/shared/components/ui/button';
 import SelectStatusServiceEngineer from './SelectStatusServiceEngineer';
-import ButtonBack from '@/src/shared/components/ButtonBack';
 import { DropdownMenuButton } from '@/src/shared/components/DropdownMenuButton';
+import { servicioService } from '../services/servicioService';
+import ButtonFinishService from './ButtonFinishService';
 
 interface Props {
     service: ServiceInfo;
 }
 
-export default function CardServiceEngineer({ service }: Props) {
+export default async function CardServiceEngineer({ service }: Props) {
+
+    const [evidencesImages, evidencesService] = await Promise.all([
+        servicioService.getEvidencesImages(service.id),
+        servicioService.getServiceEvidence(service.id)
+    ]);
 
     const serviceType = serviceOptions.find((type)=> type.value === service.serviceType);
     const state = estadosMexico.find((state)=> state.clave === service.site?.state);
@@ -27,14 +32,19 @@ export default function CardServiceEngineer({ service }: Props) {
             label: 'Documentar',
             icon: <IconClipboardList />,
             href: `/dashboard/servicios/${service.id}/documentar`,
-        }
+        },
     ]
 
+    const closeService = evidencesImages.evidencesImages.length > 0 && evidencesService.evidences.length > 0
+
   return (
-    <div className='border-2 rounded-lg p-4 space-y-4'>
+    <div className='border-2 rounded-lg p-4 space-y-4 shadow-2xl'>
         <div className='flex items-center justify-between font-bold text-lg'>
             <h2 className=''>{service.client?.name}</h2>
             <h3> Id: {service.site?.affiliationNumber}</h3>
+            <div>
+                { closeService && <ButtonFinishService />}
+            </div>
         </div>
         <div className='border p-2 rounded-lg'>
             <p className='font-semibold'>Tipo de servico:</p>
