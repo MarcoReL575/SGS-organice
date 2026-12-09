@@ -7,10 +7,17 @@ import { Suspense } from 'react'
 import NotFound from '../clientes/not-found';
 import TableServices from '@/src/features/services/components/TableServices';
 import GridCardsServiceEngineer from '@/src/features/services/components/GridCardsServiceEngineer';
+import SectionTabsServices from '@/src/features/services/components/SectionTabsServices';
 
-async function PageServicesContent() {
+interface Props {
+  searchParams: Promise<{ status?: string }>;
+}
+
+async function PageServicesContent({ searchParams }: Props) {
   const { user } = await requireAuth();
   if(!user.id) redirect('/auth/login');
+  const { status } = await searchParams
+
   const { success, services } = user.role === 'supervisor'
     ? await servicioService.getAllServices(user.role as Role)
     : await servicioService.getServicesByEngineer(user.id) 
@@ -40,18 +47,19 @@ async function PageServicesContent() {
         <p className='text-gray-500'>Revisa todos los servicios que te han asignado, recuerda que debes de documentar tus servicios </p>
       </header>
       <main>
-        <GridCardsServiceEngineer servicesList={services} />
+        <SectionTabsServices />
+        <GridCardsServiceEngineer servicesList={services} params={status} />
       </main>
     </>
   )   
 }
 
 
-export default async function PageServices() {
+export default async function PageServices({ searchParams }: Props) {
   return (
     <section className='space-y-8'>
       <Suspense>
-        <PageServicesContent />
+        <PageServicesContent searchParams={searchParams} />
       </Suspense>
     </section>
   )

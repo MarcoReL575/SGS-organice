@@ -1,8 +1,9 @@
 import { services } from "@/src/db";
 import z from "zod";
-import { ServiceSchema } from "../schema/serviceSchemas";
+import { EvidenceServiceSchema, ServiceSchema } from "../schema/serviceSchemas";
 import { serviceEvidences } from "@/src/db/schema/service-evidences";
 import { evidencesImages } from "@/src/db/schema/evidences-images";
+import { TypeOf } from "zod/v3";
 
 
 
@@ -19,6 +20,7 @@ export type InsertServiceEvidence = typeof serviceEvidences.$inferInsert;
 export type SelectEvidencesImages = typeof evidencesImages.$inferSelect;
 export type InsertEvidencesImages = typeof evidencesImages.$inferInsert;
 
+export type EvidenceServiceInsertForm = z.infer<typeof EvidenceServiceSchema>;
 
 export type ServiceInfo = {
     id: string;

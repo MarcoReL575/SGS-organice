@@ -18,3 +18,13 @@ export const ServiceInsertSchema = ServiceSchema.pick({
     scheduledAt: z.date().min(1, "Selecciona una fecha"),
     createdByUser:  z.uuid({ message: 'Este campo es obligatorio' }).min(1, { message: 'El id del cliente es obligatorio' }),
 });
+
+export const EvidenceServiceSchema = z.object({
+    clientName: z.string().min(1, { message: 'El nombre del persona que atiende es obligatorio' }),
+    comments: z.string().min(1, { message: 'Los comentarios son obligatorios' }),
+    initDate: z.string().min(1, "Selecciona una fecha de inicio "),
+    initTime: z.string().min(1, "Selecciona una hora de inicio "),
+    endDate: z.string().min(1, "Selecciona una fecha de fin"),
+    endTime: z.string().min(1, "Selecciona una hora de fin"),
+    clientVoBo: z.string().min(1, 'El nombre de la persona que otora el VoBo es obligatorio')
+})
