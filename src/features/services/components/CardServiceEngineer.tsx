@@ -43,7 +43,7 @@ export default async function CardServiceEngineer({ service }: Props) {
             <h2 className=''>{service.client?.name}</h2>
             <h3> Id: {service.site?.affiliationNumber}</h3>
             <div>
-                { closeService && <ButtonFinishService />}
+                { closeService && <ButtonFinishService  serviceId={service.id} />}
             </div>
         </div>
         <div className='border p-2 rounded-lg'>
