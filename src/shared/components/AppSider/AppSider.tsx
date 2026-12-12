@@ -29,7 +29,7 @@ export function AppSidebar({ userRole }: { userRole: string}) {
   const items = menuItems[userRole as keyof typeof menuItems] || [];
   
   return (
-    <Sidebar collapsible="offcanvas">
+    <Sidebar collapsible="offcanvas" className="bg-black text-white">
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
