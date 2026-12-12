@@ -10,9 +10,10 @@ interface Props {
 async function ContentPage({ params }: Props) {
 
   const { id } = await params;
+  const { evidences } = await servicioService.getServiceEvidence(id);
 
   return (
-    <FormServiceEvidences serviceId={id} />  
+    <FormServiceEvidences serviceId={id} evidences={evidences} />  
   )
 }
 
@@ -21,7 +22,7 @@ export default function DocumentServicePage({ params }: Props) {
     <Suspense>
       <section className='space-y-4'>
         <header>
-          <ButtonBack url='/dashboard/servicios' />
+          <ButtonBack url='/dashboard/servicios?status=asignado' />
           <h3 className='text-xl font-semibold text-center'>Recuerda que debes agregar comentarios para poder cerrar el servicio</h3>
         </header>
         <main>

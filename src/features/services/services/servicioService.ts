@@ -1,6 +1,6 @@
 import { Role } from "../../auth/lib/session"
 import { ServiceInsertSchema } from "../schema/serviceSchemas";
-import { EvidenceServiceInsertForm, SelectEvidencesImages, SelectServiceEvidence, ServiceForm, ServiceInfo, ServicioInsert, ServicioSelect } from "../types/serviceTypes"
+import { EvidenceServiceInsertForm, InsertServiceEvidence, SelectEvidencesImages, SelectServiceEvidence, ServiceForm, ServiceInfo, ServicioInsert, ServicioSelect } from "../types/serviceTypes"
 import { IServicioRepository, servicioRepository } from "./servicioRepository"
 
 class ServicioService {
@@ -161,7 +161,27 @@ class ServicioService {
             const evidences = await this.servicioRepository.selectEvidences(serviceId);
             return { success: true, message: '', evidences }
         } catch (error) {
-            return { success: false, message: 'Hubo un error al obetenr las evidencias', evidences: {} as SelectServiceEvidence[] }
+            return { success: false, message: 'Hubo un error al obetenr las evidencias', evidences: {} as SelectServiceEvidence }
+        }
+    }
+
+    async updateEvidencesService(evidencesId: string, serviceInfo: EvidenceServiceInsertForm, serviceId: string) {
+        const { clientName, comments, initDate, initTime, endTime, endDate, clientVoBo } = serviceInfo;
+        const startService =  new Date(`${serviceInfo.initDate}T${serviceInfo.initTime}`);
+        const endService =  new Date(`${serviceInfo.endDate}T${serviceInfo.endTime}`);
+        const service = {
+            clientName,
+            comments,
+            startService, 
+            endService,
+            clientVoBo,
+            serviceId
+        }
+        try {
+            await this.servicioRepository.setEvidences(evidencesId, service);
+            return { success: true, message: 'Las evidencias se han actualizado' }
+        } catch (error) {
+            return { success: false, message: 'No se pudieron actualizar las evidencias' }
         }
     }
 }
