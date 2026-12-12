@@ -18,7 +18,8 @@ export interface IServicioRepository {
     addImagesEvidences(fileName: string, serviceId: string): Promise< void >;
     selectImages(serviceId: string): Promise< SelectEvidencesImages[] >;
     addEvidences(serviceInfo: InsertServiceEvidence): Promise< void >;
-    selectEvidences(serviceId: string): Promise< SelectServiceEvidence[] >;
+    selectEvidences(serviceId: string): Promise< SelectServiceEvidence >;
+    setEvidences(evidencesId: string, serviceInfo: InsertServiceEvidence): Promise<void>;
 }
 
 class ServicioRepository implements IServicioRepository {
@@ -188,11 +189,26 @@ class ServicioRepository implements IServicioRepository {
             })
     }
 
-    async selectEvidences(serviceId: string): Promise<SelectServiceEvidence[]> {
-        return await db
+    async selectEvidences(serviceId: string): Promise<SelectServiceEvidence> {
+        const [evidences] = await db
             .select()
             .from(serviceEvidences)
             .where(eq(serviceEvidences.serviceId, serviceId))
+        return evidences
+    }
+
+    async setEvidences(evidencesId: string, serviceInfo: InsertServiceEvidence): Promise<void> {
+        const { clientName, clientVoBo, comments, endService, startService,  } = serviceInfo;
+        await db
+            .update(serviceEvidences)
+            .set({
+                clientName,
+                clientVoBo,
+                comments,
+                endService,
+                startService
+            })
+            .where(eq(serviceEvidences.id, evidencesId))
     }
 }
 

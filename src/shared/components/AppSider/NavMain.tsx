@@ -24,12 +24,12 @@ export function NavMain({ items }: Props) {
   return (
     <SidebarGroup>
       <SidebarGroupContent className="flex flex-col gap-2">
-        <SidebarMenu>
+        <SidebarMenu className=" space-y-2">
           {items.map((item) => (
             <SidebarMenuItem key={`${item.role}-${item.title}`}>
               <SidebarMenuButton 
                 tooltip={item.title}
-                className={clsx(pathname.includes(item.url) && 'bg-black text-white transition-all duration-300')}
+                className={clsx('hover:bg-white transition-all duration-300 hover:text-black font-semibold' , pathname.includes(item.url) && 'bg-white text-black')}
               >
                 {item.icon && <item.icon />}
                 <Link href={item.url as Route}>

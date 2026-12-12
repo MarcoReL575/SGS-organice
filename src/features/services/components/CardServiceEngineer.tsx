@@ -35,7 +35,8 @@ export default async function CardServiceEngineer({ service }: Props) {
         },
     ]
 
-    const closeService = evidencesImages.evidencesImages.length > 0 && evidencesService.evidences.length > 0
+    const closeService = evidencesImages.evidencesImages.length > 0 && evidencesService.evidences.id
+    const statusRev = service.status === 'asignado' || service.status === 'en_transito' || service.status === 'en_sitio'
 
   return (
     <div className='border-2 rounded-lg p-4 space-y-4 shadow-2xl'>
@@ -43,7 +44,7 @@ export default async function CardServiceEngineer({ service }: Props) {
             <h2 className=''>{service.client?.name}</h2>
             <h3> Id: {service.site?.affiliationNumber}</h3>
             <div>
-                { closeService && <ButtonFinishService  serviceId={service.id} />}
+                { closeService && statusRev &&  <ButtonFinishService  serviceId={service.id} />}
             </div>
         </div>
         <div className='border p-2 rounded-lg'>
@@ -69,7 +70,11 @@ export default async function CardServiceEngineer({ service }: Props) {
             </div>
         </div>
         <div className='flex items-center justify-between gap-4'>
-            <SelectStatusServiceEngineer serviceId={service.id} currentStatusOption={service.status} />
+            <div className='w-1/2'>
+                {
+                    statusRev && <SelectStatusServiceEngineer serviceId={service.id} currentStatusOption={service.status} />
+                }
+            </div>
             <DropdownMenuButton options={options} />               
         </div>
     </div>
