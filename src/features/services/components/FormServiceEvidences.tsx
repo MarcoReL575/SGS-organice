@@ -5,34 +5,72 @@ import { IconCheck } from '@tabler/icons-react'
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from 'react-hook-form'
 import { EvidenceServiceSchema } from '../schema/serviceSchemas';
-import { EvidenceServiceInsertForm, InsertServiceEvidence } from '../types/serviceTypes';
+import { EvidenceServiceInsertForm, InsertServiceEvidence, SelectServiceEvidence } from '../types/serviceTypes';
 import { submitEvidenceServiceAction } from '../actions/submitEvidenceServiceAction';
 import toast from 'react-hot-toast';
 import { useRouter } from 'next/navigation';
-import { Route } from 'next';
+import { format } from 'date-fns';
+import { editEvidencesAction } from '../actions/editEvidencesAction';
+import { set } from 'zod';
+import { useMemo } from 'react';
 
 interface Props {
     serviceId: string;
+    evidences?: SelectServiceEvidence;
 }
 
-export default function FormServiceEvidences({ serviceId }: Props) {
+export default function FormServiceEvidences({ serviceId, evidences }: Props) {
 
     const router = useRouter();
+    const isEdit = evidences?.id;
+
+    const formValues = useMemo(()=> {
+        if(!isEdit) {
+            return {
+                clientName: '',
+                clientVoBo: '',
+                comments: '',
+                endDate: '',
+                endTime: '',
+                initDate: '',
+                initTime: ''
+            }
+        }
+
+        return {
+            clientName: evidences.clientName,
+            clientVoBo: evidences.clientVoBo,
+            comments: evidences.comments,
+            endDate: format(new Date(evidences.endService), 'yyyy-MM-dd'),
+            endTime: format(new Date(evidences.endService), 'HH:mm'),
+            initDate: format(new Date(evidences.startService), 'yyyy-MM-dd'),
+            initTime: format(new Date(evidences.startService), 'HH:mm')
+        }
+    }, [evidences])
+
     const { register, reset, handleSubmit, formState: { errors } } = useForm({
         mode: 'onBlur',
         resolver: zodResolver(EvidenceServiceSchema),
+        defaultValues: formValues,
+        values: formValues
     });
+
     
     const handleSubmitEvidenceService = async(evidenceService: EvidenceServiceInsertForm)=> {
-        const { success, message } = await submitEvidenceServiceAction(serviceId, evidenceService);
+
+        const { success, message } = isEdit 
+            ? await  editEvidencesAction(evidences.id, evidenceService, serviceId)
+            : await submitEvidenceServiceAction(serviceId, evidenceService)
+
         if(!success) {
             toast.error(message)
         }
 
         if(success) {
             toast.success(message);
-            reset();
-            router.push('/dashboard/servicios');
+            reset(evidenceService);
+            router.push('/dashboard/servicios?status=asignado');
+            router.refresh();
         }
     }
 
@@ -91,7 +129,9 @@ export default function FormServiceEvidences({ serviceId }: Props) {
 
         <FormSubmit>
             <IconCheck />
-            Subir comentarios
+            {
+                isEdit ? 'Editar comentarios' : 'Subir comentarios'
+            }
         </FormSubmit>
     </FormComponent>
   )
