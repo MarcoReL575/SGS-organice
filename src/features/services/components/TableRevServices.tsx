@@ -37,6 +37,10 @@ export default function TableRevServices({ services }: Props) {
     });
 
     const columns = [
+        columnHelper.accessor('site.affiliationNumber', {
+            header: () => <span>Id</span>,
+            cell: (info) => info.getValue(),
+        }),
         columnHelper.accessor('client.name', {
             header: 'Nombre Cliente',
             cell: (info) => info.getValue(),
@@ -55,14 +59,6 @@ export default function TableRevServices({ services }: Props) {
                     </div>
                 )
             }
-        }),
-        columnHelper.accessor('serviceType', {
-            header: () => <span>Tipo de Servicio</span>,
-            cell: (info) => info.getValue(),
-        }),
-        columnHelper.accessor('site.affiliationNumber', {
-            header: () => <span>Id</span>,
-            cell: (info) => info.getValue(),
         }),
         columnHelper.accessor('scheduledAt', {
             header: () => <span>Fecha</span>,
@@ -88,10 +84,6 @@ export default function TableRevServices({ services }: Props) {
                     </div>
                 )
             }
-        }),
-        columnHelper.accessor('engenieer.name', {
-            header: () => <span>Ingeniero asignado</span>,
-            cell: (info) => info.getValue(),
         }),
         columnHelper.accessor('id', {
             header: () => <span>Opciones</span>,
