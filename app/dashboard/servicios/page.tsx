@@ -19,7 +19,7 @@ async function PageServicesContent({ searchParams }: Props) {
   const { status } = await searchParams
 
   const { success, services } = user.role === 'supervisor'
-    ? await servicioService.getAllServices(user.role as Role)
+    ? await servicioService.getCurrentServices(user.role as Role)
     : await servicioService.getServicesByEngineer(user.id) 
 
   if(!success) NotFound();
