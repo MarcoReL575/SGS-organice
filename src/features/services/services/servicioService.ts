@@ -1,3 +1,4 @@
+import { user } from "@/src/db";
 import { Role } from "../../auth/lib/session"
 import { ServiceInsertSchema } from "../schema/serviceSchemas";
 import { EvidenceServiceInsertForm, InsertServiceEvidence, SelectEvidencesImages, SelectServiceEvidence, ServiceForm, ServiceInfo, ServicioInsert, ServicioSelect } from "../types/serviceTypes"
@@ -55,14 +56,24 @@ class ServicioService {
         }
     }
 
-    async getAllServices(userRole: Role) {
+    async getCurrentServices(userRole: Role) {
         if( userRole !== 'supervisor') return { success: false, message: 'El usuario no tiene los permisos necesarios', services: {} as ServiceInfo[] }
 
         try {
-            const services = await this.servicioRepository.selectAllService();
+            const services = await this.servicioRepository.selectCurrentServices();
             return { success: true, message: '',  services}
         } catch (error) {
             return { success: false, message: 'Hubo un error al consultar los servicios', services: {} as ServiceInfo[] }
+        }
+    }
+
+    async getRevServices(userRole: Role) {
+        if(userRole !== 'supervisor') return { success: false, message: 'El suuario no tiene los permisos necesarios', services: [] as ServiceInfo[] }
+        try {
+            const services = await this.servicioRepository.selectRevServices();
+            return { success: true, message: '', services }
+        } catch (error) {
+            return { success: false, message: 'Hubo un error al obetenr los servicios', services: [] as ServiceInfo[] }
         }
     }
 

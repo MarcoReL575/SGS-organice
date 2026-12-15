@@ -7,13 +7,15 @@ import { serviceEvidences } from "@/src/db/schema/service-evidences";
 
 export interface IServicioRepository {
     addService(service: ServicioInsert): Promise< void >;
-    selectAllService(): Promise<ServiceInfo[]>;
+    selectCurrentServices(): Promise<ServiceInfo[]>;
     selectService(serviceId: string): Promise<ServicioSelect>;
     setService(serviceId: string, service: ServicioInsert): Promise<void>;
     setDeleteService(serviceId: string): Promise<void>;
     setRecoverService(serviceId: string): Promise<void>;
     selectServicesByEngineer(userId: string): Promise< ServiceInfo[] >;
     setStatusService(serviceId: string, statusService: string): Promise<void>;
+
+    selectRevServices(): Promise< ServiceInfo[] >;
 
     addImagesEvidences(fileName: string, serviceId: string): Promise< void >;
     selectImages(serviceId: string): Promise< SelectEvidencesImages[] >;
@@ -37,7 +39,7 @@ class ServicioRepository implements IServicioRepository {
             })
     }
 
-    async selectAllService(): Promise< ServiceInfo[] > {
+    async selectCurrentServices(): Promise< ServiceInfo[] > {
         const service = await db.query.services.findMany({
             with: {
                 client: {
@@ -215,6 +217,47 @@ class ServicioRepository implements IServicioRepository {
                 startService
             })
             .where(eq(serviceEvidences.id, evidencesId))
+    }
+
+    async selectRevServices(): Promise<ServiceInfo[]> {
+        const service = await db.query.services.findMany({
+            with: {
+                client: {
+                    columns: {
+                        name: true,
+                    },
+                },
+                site: {
+                    columns: {
+                        name: true,
+                        status: true,
+                        street: true,
+                        state: true,
+                        city: true,
+                        postalCode: true,
+                        affiliationNumber: true,
+                        exteriorNumber: true,
+                        createdAt: true
+                    }
+                },
+                engenieer: {
+                    columns: {
+                        name: true
+                    }
+                }
+            },
+            where: {
+                status: { eq: 'en_revision' },
+                scheduledAt: {
+                    gte: new Date()
+                }
+            },
+            orderBy: {
+                isActive: 'asc',
+                scheduledAt: "asc"
+            }
+        });
+        return service;
     }
 }
 
