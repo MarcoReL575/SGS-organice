@@ -1,7 +1,7 @@
 import { user } from "@/src/db";
 import { Role } from "../../auth/lib/session"
 import { ServiceInsertSchema } from "../schema/serviceSchemas";
-import { EvidenceServiceInsertForm, InsertServiceEvidence, SelectEvidencesImages, SelectServiceEvidence, ServiceForm, ServiceInfo, ServicioInsert, ServicioSelect } from "../types/serviceTypes"
+import { EvidenceServiceInsertForm, InsertServiceEvidence, SelectEvidencesImages, SelectServiceEvidence, ServiceEvidence, ServiceForm, ServiceInfo, ServicioInsert, ServicioSelect } from "../types/serviceTypes"
 import { IServicioRepository, servicioRepository } from "./servicioRepository"
 
 class ServicioService {
@@ -194,6 +194,18 @@ class ServicioService {
         } catch (error) {
             return { success: false, message: 'No se pudieron actualizar las evidencias' }
         }
+    }
+
+    async getEvidencesService(userRole: Role, serviceId: string) {
+        if(userRole === 'supervisor' || userRole === 'admin') {
+            try {
+                const evidences = await this.servicioRepository.selectRevImagesEvidence(serviceId);
+                return { success: true, message: '', evidences }
+            } catch (error) {
+                return { success: false, message: 'Hubo un error al obtener las evidencias', evidences: {} as ServiceEvidence }
+            }
+        }   
+        return { success: false, message: 'El usuario no tiene permisos necesarios', evidences: {} as ServiceEvidence }
     }
 }
 
