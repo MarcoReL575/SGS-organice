@@ -1,5 +1,7 @@
 export * from "./schema/auth-schema"
 export * from "./schema/client-schema"
 export * from "./schema/client-sites"
+export * from "./schema/evidences-images"
 export * from "./schema/invitations-schema"
+export * from "./schema/service-evidences"
 export * from "./schema/services_schema"

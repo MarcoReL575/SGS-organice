@@ -1,1 +1,0 @@
-ALTER TABLE "service_evidences" ADD COLUMN "VoBo_cliente" text NOT NULL;
