@@ -1,9 +1,9 @@
 {
   "version": "8",
   "dialect": "postgres",
-  "id": "0c0f2ee3-4195-46df-97d9-bd75b3d3f131",
+  "id": "8a6ea950-c29e-4c7e-aa82-babd2be600ee",
   "prevIds": [
-    "511f4f92-8164-40f9-97de-760e6da608bf"
+    "00000000-0000-0000-0000-000000000000"
   ],
   "ddl": [
     {
@@ -1040,7 +1040,46 @@
       "default": null,
       "generated": null,
       "identity": null,
+      "name": "atiende",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "service_evidences"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
       "name": "comentarios",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "service_evidences"
+    },
+    {
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "fecha inicio",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "service_evidences"
+    },
+    {
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "fecha fin",
       "entityType": "columns",
       "schema": "public",
       "table": "service_evidences"
@@ -1050,10 +1089,23 @@
       "typeSchema": null,
       "notNull": false,
       "dimensions": 0,
-      "default": null,
+      "default": "now()",
       "generated": null,
       "identity": null,
       "name": "submitted_at",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "service_evidences"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "VoBo_cliente",
       "entityType": "columns",
       "schema": "public",
       "table": "service_evidences"

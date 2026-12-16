@@ -35,7 +35,7 @@ export default async function CardServiceEngineer({ service }: Props) {
         },
     ]
 
-    const closeService = evidencesImages.evidencesImages.length > 0 && evidencesService.evidences.id
+    const closeService = evidencesImages.evidencesImages.length > 0 && evidencesService.evidences !== undefined
     const statusRev = service.status === 'asignado' || service.status === 'en_transito' || service.status === 'en_sitio'
 
   return (

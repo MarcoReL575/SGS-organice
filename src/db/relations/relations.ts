@@ -1,7 +1,3 @@
-import { clients } from "../schema/client-schema";
-import { clientSites } from "../schema/client-sites";
-import { services } from "../schema/services_schema";
-import { user } from "../schema/auth-schema";
 import { defineRelations } from "drizzle-orm";
 import * as schema from "../index";
 
@@ -34,6 +30,20 @@ export const clientsRelations = defineRelations(schema, (r) => ({
         engenieer: r.one.user({
             from: r.services.idc,
             to: r.user.id,
-        })
+        }),
+        evidences: r.many.serviceEvidences(),
+        images: r.many.evidencesImages(),
+    },
+    serviceEvidences: {
+        service: r.one.services({
+            from: r.serviceEvidences.serviceId,
+            to: r.services.id,
+        }),
+    },
+    evidencesImages: {
+        evidence: r.one.services({
+            from: r.evidencesImages.serviceId,
+            to: r.services.id,
+        }),
     },
 }));
