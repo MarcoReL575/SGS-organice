@@ -54,3 +54,20 @@ export type ServiceInfo = {
         postalCode: string | null;
     } | null;
 }
+
+
+export type ServiceEvidence = {
+    id: string;
+    serviceId: string;
+    clientName: string;
+    comments: string;
+    startService: Date;
+    endService: Date;
+    submittedAt: Date | null;
+    clientVoBo: string;
+    images: {
+        id: string;
+        serviceId: string;
+        fileName: string;
+    }[],
+} | undefined

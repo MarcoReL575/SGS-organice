@@ -36,14 +36,22 @@ export const clientsRelations = defineRelations(schema, (r) => ({
     },
     serviceEvidences: {
         service: r.one.services({
-            from: r.serviceEvidences.serviceId,
+            from: r.serviceEvidences.serviceId,   
             to: r.services.id,
+        }),
+        images: r.many.evidencesImages({
+            from: r.serviceEvidences.serviceId,
+            to: r.evidencesImages.serviceId,
         }),
     },
     evidencesImages: {
-        evidence: r.one.services({
+        service: r.one.services({
             from: r.evidencesImages.serviceId,
             to: r.services.id,
+        }),
+        evidence: r.one.serviceEvidences({
+            from: r.evidencesImages.serviceId,
+            to: r.serviceEvidences.serviceId,
         }),
     },
 }));

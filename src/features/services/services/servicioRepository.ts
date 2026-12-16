@@ -1,5 +1,5 @@
 import { db } from "@/src";
-import { InsertServiceEvidence, SelectEvidencesImages, SelectServiceEvidence, ServiceInfo, ServiceStatus, ServicioInsert, ServicioSelect } from "../types/serviceTypes";
+import { InsertServiceEvidence, SelectEvidencesImages, SelectServiceEvidence, ServiceEvidence, ServiceInfo, ServiceStatus, ServicioInsert, ServicioSelect } from "../types/serviceTypes";
 import { services } from "@/src/db";
 import { eq, ne, notInArray } from "drizzle-orm";
 import { evidencesImages } from "@/src/db/schema/evidences-images";
@@ -16,6 +16,7 @@ export interface IServicioRepository {
     setStatusService(serviceId: string, statusService: string): Promise<void>;
 
     selectRevServices(): Promise< ServiceInfo[] >;
+    selectRevImagesEvidence(serviceId: string): Promise< ServiceEvidence >;
 
     addImagesEvidences(fileName: string, serviceId: string): Promise< void >;
     selectImages(serviceId: string): Promise< SelectEvidencesImages[] >;
@@ -258,6 +259,18 @@ class ServicioRepository implements IServicioRepository {
             }
         });
         return service;
+    }
+
+    async selectRevImagesEvidence(serviceId: string): Promise<ServiceEvidence> {
+        const evidences = await db.query.serviceEvidences.findFirst({
+            with: {
+               images: true,
+            },
+            where: {
+                serviceId
+            }
+        })
+        return evidences;
     }
 }
 
