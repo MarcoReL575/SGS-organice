@@ -92,10 +92,13 @@ export default function TableRevServices({ services }: Props) {
             header: () => <span>Opciones</span>,
             cell: (info) => {
                 const id = info.getValue();
-                const isActive = info.row.original.isActive
+                const status = info.row.original.status
                 return (
                     <>
-                        <DropdownOptionsRevService serviceId={id} />
+                        {
+                            status !== 'finalizado' &&
+                            <DropdownOptionsRevService serviceId={id} />
+                        }
                     </>
                 )
             }
