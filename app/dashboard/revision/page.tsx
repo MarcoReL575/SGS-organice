@@ -13,7 +13,9 @@ async function RevisionPageContent() {
     const { services } = await servicioService.getRevServices(user.role as Role);
     if(!success) notFound();
     return (
-        <TableRevServices services={services} />
+        <main className='mt-8'>
+            <TableRevServices services={services} />
+        </main>
     )
 }
 

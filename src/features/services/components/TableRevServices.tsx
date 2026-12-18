@@ -8,35 +8,37 @@ import {
 } from "@tanstack/react-table";
 import { ServiceInfo } from "../types/serviceTypes";
 import { format } from "date-fns";
-import DropdownOptionsServices from "./DropdownOptionsServices";
-import ButtonRecoverService from "./ButtonRecoverService";
 import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/src/shared/components/ui/card";
 import SearchFilter from "@/src/shared/components/filters/SearchFilter";
 import { TablePagination } from "@/src/shared/components/table/TablePagination";
 import { clsx } from "cn";
 import { statusList } from "@/src/shared/db/statusList";
-import ButtonBack from "@/src/shared/components/ButtonBack";
 import DropdownOptionsRevService from "./DropdownOptionsRevService";
+import FilterRevServices from "./FilterRevServices";
+import { useEffect, useState } from "react";
 
 interface Props {
     services: ServiceInfo[];
 }
 
+const features = tableFeatures({
+    rowPaginationFeature,
+    columnFilteringFeature,
+    globalFilteringFeature,
+    rowSortingFeature,
+    filteredRowModel: createFilteredRowModel(),
+    sortedRowModel: createSortedRowModel(),
+    paginatedRowModel: createPaginatedRowModel(),
+});
+
 const columnHelper = createColumnHelper<ServiceInfo>();
 
 export default function TableRevServices({ services }: Props) {
 
-    const features = tableFeatures({
-        rowPaginationFeature,
-        columnFilteringFeature,
-        globalFilteringFeature,
-        rowSortingFeature,
-        filteredRowModel: createFilteredRowModel(),
-        sortedRowModel: createSortedRowModel(),
-        paginatedRowModel: createPaginatedRowModel(),
-    });
+    const [activeTab, setActiveTab] = useState('en_revision');
 
-    const columns = [
+
+    const columns = columnHelper.columns([
         columnHelper.accessor('site.affiliationNumber', {
             header: () => <span>Id</span>,
             cell: (info) => info.getValue(),
@@ -46,6 +48,7 @@ export default function TableRevServices({ services }: Props) {
             cell: (info) => info.getValue(),
         }),
         columnHelper.accessor('status', {
+            filterFn: (row, columnId, filterValue) => row.getValue<string>(columnId) === filterValue,
             header: () => <span>Status</span>,
             cell: (info)=> {
                 const status = info.getValue();
@@ -97,23 +100,45 @@ export default function TableRevServices({ services }: Props) {
                 )
             }
         }),
-    ];
+    ]);
 
     const table = useTable({
         features,
         columns,
         data: services,
         initialState: {
-            globalFilter: ''
+            globalFilter: '',
+            columnFilters: [{ id: 'status', value: 'en_revision' }] 
         }
     });
+
+    useEffect(() => {
+        table.setColumnFilters([{ id: 'status', value: activeTab }]);
+        console.log({activeTab})
+    }, [activeTab, table]);
 
     return (
         <Card>
             <CardHeader>
                 <CardTitle>Tabla De Servicios</CardTitle>
                 <CardDescription>Da seguimiento a todos los servicios registrados.</CardDescription>
-                <CardAction>
+                <CardAction className="flex items-center gap-x-10">
+                    <div className="space-x-2">
+                        <FilterRevServices  
+                            activeTab={activeTab}
+                            setActiveTab={(value)=> setActiveTab(value)}
+                            value="en_revision"
+                            label="Revision"
+                        />
+
+                        <FilterRevServices  
+                            activeTab={activeTab}
+                            setActiveTab={(value)=> setActiveTab(value)}
+                            value="finalizado"
+                            label="Finalizados"
+                        />
+                    </div>
+                    
                     <SearchFilter 
                         placeholder='Buscar servicio...'
                         value={table.state.globalFilter ?? ''}
