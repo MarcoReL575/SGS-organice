@@ -14,12 +14,6 @@ export default function DropdownOptionsRevService({ serviceId }: Props) {
             href: `/dashboard/revision/${serviceId}/revisar`,
             variant: 'destructive' as VariantButton
         },
-        {
-            label: 'Cerrar Servicio',
-            icon: <IconChecklist />,
-            href: `/dashboard/servicios/${serviceId}/editar`,
-            variant: 'edit' as VariantButton
-        },
     ]
 
   return (

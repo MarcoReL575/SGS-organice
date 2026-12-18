@@ -1,7 +1,7 @@
 import { db } from "@/src";
 import { InsertServiceEvidence, SelectEvidencesImages, SelectServiceEvidence, ServiceEvidence, ServiceInfo, ServiceStatus, ServicioInsert, ServicioSelect } from "../types/serviceTypes";
 import { services } from "@/src/db";
-import { eq, ne, notInArray } from "drizzle-orm";
+import { and, eq, gte, ne, notInArray, or } from "drizzle-orm";
 import { evidencesImages } from "@/src/db/schema/evidences-images";
 import { serviceEvidences } from "@/src/db/schema/service-evidences";
 
@@ -68,7 +68,9 @@ class ServicioRepository implements IServicioRepository {
                 }
             },
             where: {
-                status: { ne: 'en_revision' },
+                status: {
+                    ne: ["en_revision", "finalizado"],
+                },
                 scheduledAt: {
                     gte: new Date()
                 }
@@ -247,11 +249,13 @@ class ServicioRepository implements IServicioRepository {
                     }
                 }
             },
-            where: {
-                status: { eq: 'en_revision' },
+           where: {
+                status: {
+                    in: ["en_revision", "finalizado"],
+                },
                 scheduledAt: {
-                    gte: new Date()
-                }
+                    gte: new Date(),
+                },
             },
             orderBy: {
                 isActive: 'asc',

@@ -8,7 +8,7 @@ interface Props {
     onChange: (value: string)=> void;
 }
 
-export default function ({ value, placeholder, onChange }: Props) {
+export default function SearchFilter({ value, placeholder, onChange }: Props) {
 
   return (
     <div 
