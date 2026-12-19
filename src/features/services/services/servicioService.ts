@@ -63,7 +63,7 @@ class ServicioService {
             const services = await this.servicioRepository.selectCurrentServices();
             return { success: true, message: '',  services}
         } catch (error) {
-            return { success: false, message: 'Hubo un error al consultar los servicios', services: {} as ServiceInfo[] }
+            return { success: false, message: 'Hubo un error al consultar los servicios', services: [] as ServiceInfo[] }
         }
     }
 

@@ -68,11 +68,11 @@ class ServicioRepository implements IServicioRepository {
                 }
             },
             where: {
-                status: {
-                    ne: ["en_revision", "finalizado"],
-                },
                 scheduledAt: {
                     gte: new Date()
+                },
+                status: {
+                    notIn: ['finalizado', 'en_revision']
                 }
             },
             orderBy: {

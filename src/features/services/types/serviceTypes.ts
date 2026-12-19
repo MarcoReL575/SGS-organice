@@ -26,7 +26,7 @@ export type ServiceInfo = {
     id: string;
     createdAt: Date;
     updatedAt: Date;
-    status: string;
+    status: ServiceStatus;
     clientId: string;
     siteId: string;
     idc: string | null;
