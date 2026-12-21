@@ -13,6 +13,15 @@ interface Props {
   searchParams: Promise<{ status?: string }>;
 }
 
+const ENGINEER_STATUSES = new Set([
+  'asignado',
+  'en_transito',
+  'en_sitio',
+  'en_revision',
+  'correcion',
+  'finalizados',
+]);
+
 async function PageServicesContent({ searchParams }: Props) {
   const { user } = await requireAuth();
   if(!user.id) redirect('/auth/login');
@@ -24,7 +33,8 @@ async function PageServicesContent({ searchParams }: Props) {
 
   if(!success) NotFound();
 
-  if(user.role === 'supervisor') return (
+  if(user.role === 'supervisor') 
+  return (
     <>
       <header>
         <div className='flex items-center w-full justify-end'>
@@ -39,19 +49,23 @@ async function PageServicesContent({ searchParams }: Props) {
     </>
   )
 
-  if(user.role === 'ingeniero')
-  return (
-    <>
-      <header>
-        <h1 className='text-3xl font-semibold'>Lista de los servicios que te han asignado</h1>
-        <p className='text-gray-500'>Revisa todos los servicios que te han asignado, recuerda que debes de documentar tus servicios </p>
-      </header>
-      <main>
-        <SectionTabsServices />
-        <GridCardsServiceEngineer servicesList={services} params={status} />
-      </main>
-    </>
-  )   
+  if(user.role === 'ingeniero') {
+    if (!status || !ENGINEER_STATUSES.has(status)) {
+      redirect('/dashboard/servicios?status=asignado');
+    }
+    return (
+      <>
+        <header>
+          <h1 className='text-3xl font-semibold'>Lista de los servicios que te han asignado</h1>
+          <p className='text-gray-500'>Revisa todos los servicios que te han asignado, recuerda que debes de documentar tus servicios </p>
+        </header>
+        <main>
+          <SectionTabsServices services={services} />
+          <GridCardsServiceEngineer servicesList={services} params={status} />
+        </main>
+      </>
+    )   
+  }
 }
 
 

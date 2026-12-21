@@ -12,7 +12,7 @@ export default function GridCardsServiceEngineer({ servicesList, params }: Props
 
   return (
     <>
-        <section className='grid grid-cols-1 lg:grid-cols-2 2xl:grid-cols-3 gap-x-12 gap-y-12 mt-8'>
+        <section className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-x-4 gap-y-12 mt-8'>
             {
                 services.map((service)=> (
                     <CardServiceEngineer key={service.id} service={service} />
