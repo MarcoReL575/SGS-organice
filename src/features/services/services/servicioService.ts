@@ -67,10 +67,31 @@ class ServicioService {
         }
     }
 
+    async getCurrentLastServices(userRole: Role) {
+        if( userRole !== 'supervisor') return { success: false, message: 'El usuario no tiene los permisos necesarios', services: {} as ServiceInfo[] }
+
+        try {
+            const services = await this.servicioRepository.selectCurrentServices(5);
+            return { success: true, message: '',  services}
+        } catch (error) {
+            return { success: false, message: 'Hubo un error al consultar los servicios', services: [] as ServiceInfo[] }
+        }
+    }
+
     async getRevServices(userRole: Role) {
         if(userRole !== 'supervisor') return { success: false, message: 'El suuario no tiene los permisos necesarios', services: [] as ServiceInfo[] }
         try {
             const services = await this.servicioRepository.selectRevServices();
+            return { success: true, message: '', services }
+        } catch (error) {
+            return { success: false, message: 'Hubo un error al obetenr los servicios', services: [] as ServiceInfo[] }
+        }
+    }
+
+    async getRevLastServices(userRole: Role) {
+        if(userRole !== 'supervisor') return { success: false, message: 'El suuario no tiene los permisos necesarios', services: [] as ServiceInfo[] }
+        try {
+            const services = await this.servicioRepository.selectLastRevServices();
             return { success: true, message: '', services }
         } catch (error) {
             return { success: false, message: 'Hubo un error al obetenr los servicios', services: [] as ServiceInfo[] }

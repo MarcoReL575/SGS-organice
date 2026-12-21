@@ -7,7 +7,7 @@ import { serviceEvidences } from "@/src/db/schema/service-evidences";
 
 export interface IServicioRepository {
     addService(service: ServicioInsert): Promise< void >;
-    selectCurrentServices(): Promise<ServiceInfo[]>;
+    selectCurrentServices(limit?: number): Promise<ServiceInfo[]>;
     selectService(serviceId: string): Promise<ServicioSelect>;
     setService(serviceId: string, service: ServicioInsert): Promise<void>;
     setDeleteService(serviceId: string): Promise<void>;
@@ -16,6 +16,7 @@ export interface IServicioRepository {
     setStatusService(serviceId: string, statusService: string): Promise<void>;
 
     selectRevServices(): Promise< ServiceInfo[] >;
+    selectLastRevServices(): Promise< ServiceInfo[] >;
     selectRevImagesEvidence(serviceId: string): Promise< ServiceEvidence >;
 
     addImagesEvidences(fileName: string, serviceId: string): Promise< void >;
@@ -40,7 +41,8 @@ class ServicioRepository implements IServicioRepository {
             })
     }
 
-    async selectCurrentServices(): Promise< ServiceInfo[] > {
+    async selectCurrentServices(limit?: number): Promise< ServiceInfo[] > {
+
         const service = await db.query.services.findMany({
             with: {
                 client: {
@@ -78,7 +80,8 @@ class ServicioRepository implements IServicioRepository {
             orderBy: {
                 isActive: 'asc',
                 scheduledAt: "asc"
-            }
+            },
+            limit: limit
         });
         return service;
     }
@@ -261,6 +264,50 @@ class ServicioRepository implements IServicioRepository {
                 isActive: 'asc',
                 scheduledAt: "asc"
             }
+        });
+        return service;
+    }
+
+    async selectLastRevServices(): Promise<ServiceInfo[]> {
+        const service = await db.query.services.findMany({
+            with: {
+                client: {
+                    columns: {
+                        name: true,
+                    },
+                },
+                site: {
+                    columns: {
+                        name: true,
+                        status: true,
+                        street: true,
+                        state: true,
+                        city: true,
+                        postalCode: true,
+                        affiliationNumber: true,
+                        exteriorNumber: true,
+                        createdAt: true
+                    }
+                },
+                engenieer: {
+                    columns: {
+                        name: true
+                    }
+                }
+            },
+           where: {
+                status: {
+                    in: ["en_revision", "finalizado"],
+                },
+                scheduledAt: {
+                    gte: new Date(),
+                },
+            },
+            orderBy: {
+                isActive: 'asc',
+                scheduledAt: "asc"
+            },
+            limit: 5
         });
         return service;
     }
