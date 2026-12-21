@@ -39,7 +39,7 @@ export default async function CardServiceEngineer({ service }: Props) {
     const statusRev = service.status === 'asignado' || service.status === 'en_transito' || service.status === 'en_sitio'
 
   return (
-    <div className='border-2 rounded-lg p-4 space-y-4 shadow-2xl'>
+    <div className='border-2 rounded-lg p-4 space-y-4 shadow-2xl text-sm'>
         <div className='flex items-center justify-between font-bold text-lg'>
             <h2 className=''>{service.client?.name}</h2>
             <h3> Id: {service.site?.affiliationNumber}</h3>
@@ -47,17 +47,19 @@ export default async function CardServiceEngineer({ service }: Props) {
                 { closeService && statusRev &&  <ButtonFinishService  serviceId={service.id} />}
             </div>
         </div>
-        <div className='border p-2 rounded-lg'>
-            <p className='font-semibold'>Tipo de servico:</p>
-            <p>{serviceType?.label}</p>
-        </div>
-        <div className='border p-2 rounded-lg'>
-            <p className='font-semibold'>Fecha de servicio</p>
-            <div className='flex items-center justify-between gap-2'>
-                <p className='border p-2 rounded-lg'>Dia: {format(service.scheduledAt, 'dd/MM/yyyy')}</p>
-                <p className='border p-2 rounded-lg'>Hora: {format(service.scheduledAt, 'HH:mm')} hrs</p>
+       <div className='flex gap-x-4'>
+            <div className='border w-1/2 p-2 rounded-lg'>
+                <p className='font-semibold'>Tipo de servico:</p>
+                <p>{serviceType?.label}</p>
             </div>
-        </div>
+            <div className='border w-1/2 p-2 rounded-lg '>
+                <p className='font-semibold'>Fecha de servicio</p>
+                <div className='flex items-center justify-between gap-1 flex-col '>
+                    <p className='border p-2 rounded-lg'>Dia: {format(service.scheduledAt, 'dd/MM/yyyy')}</p>
+                    <p className='border p-2 rounded-lg'>Hora: {format(service.scheduledAt, 'HH:mm')} hrs</p>
+                </div>
+            </div>
+       </div>
         <div className='border p-2 rounded-lg'>
             <p className='flex gap-x-2 items-center font-semibold justify-center w-full'>
                 Datos del sitio: 

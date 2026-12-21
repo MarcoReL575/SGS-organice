@@ -13,7 +13,7 @@ export async function getSession() {
 export async function requireAuth() {
   const session = await getSession();
 
-  if (!session) {
+  if (!session?.user.id) {
     redirect("/auth/login");
   }
 

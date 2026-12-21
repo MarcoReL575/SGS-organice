@@ -95,10 +95,7 @@ export default function TableRevServices({ services }: Props) {
                 const status = info.row.original.status
                 return (
                     <>
-                        {
-                            status !== 'finalizado' &&
-                            <DropdownOptionsRevService serviceId={id} />
-                        }
+                        <DropdownOptionsRevService serviceId={id} />
                     </>
                 )
             }
