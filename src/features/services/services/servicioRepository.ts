@@ -7,7 +7,8 @@ import { serviceEvidences } from "@/src/db/schema/service-evidences";
 
 export interface IServicioRepository {
     addService(service: ServicioInsert): Promise< void >;
-    selectCurrentServices(limit?: number): Promise<ServiceInfo[]>;
+    selectCurrentServices(): Promise<ServiceInfo[]>;
+    selectCurrentLastServices(limit: number): Promise<ServiceInfo[]>;
     selectService(serviceId: string): Promise<ServicioSelect>;
     setService(serviceId: string, service: ServicioInsert): Promise<void>;
     setDeleteService(serviceId: string): Promise<void>;
@@ -41,8 +42,50 @@ class ServicioRepository implements IServicioRepository {
             })
     }
 
-    async selectCurrentServices(limit?: number): Promise< ServiceInfo[] > {
+    async selectCurrentServices(): Promise< ServiceInfo[] > {
+        const service = await db.query.services.findMany({
+            with: {
+                client: {
+                    columns: {
+                        name: true,
+                    },
+                },
+                site: {
+                    columns: {
+                        name: true,
+                        status: true,
+                        street: true,
+                        state: true,
+                        city: true,
+                        postalCode: true,
+                        affiliationNumber: true,
+                        exteriorNumber: true,
+                        createdAt: true
+                    }
+                },
+                engenieer: {
+                    columns: {
+                        name: true
+                    }
+                }
+            },
+            where: {
+                scheduledAt: {
+                    gte: new Date()
+                },
+                status: {
+                    notIn: ['finalizado', 'en_revision']
+                }
+            },
+            orderBy: {
+                isActive: 'asc',
+                scheduledAt: "asc"
+            },
+        });
+        return service;
+    }
 
+    async selectCurrentLastServices(limit: number): Promise<ServiceInfo[]> {
         const service = await db.query.services.findMany({
             with: {
                 client: {

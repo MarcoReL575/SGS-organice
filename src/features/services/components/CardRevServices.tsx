@@ -15,7 +15,7 @@ export default function CardRevServices({ service }: Props) {
     const typeService = serviceOptions.find((option)=> service.serviceType === option.value);
 
   return (
-        <div className='flex gap-4 items-center justify-between p-1'>
+        <div className='grid grid-cols-4 gap-4 text-sm'>
             <p>{service.client?.name}</p>
             <p>{typeService?.label}</p>
             <p>{format(new Date(service.scheduledAt), 'dd/mm/yyyy')}</p>

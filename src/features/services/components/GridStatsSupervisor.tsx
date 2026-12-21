@@ -10,6 +10,7 @@ interface Props {
 export default async function GridStatsSupervisor({ userRole }: Props) {
 
     const { success, message, services } = await servicioService.getCurrentServices(userRole);
+    console.log({services});
 
     const assignedServices = services.filter((service)=> service.status === 'asignado').length;
     const currentServices = services.filter((service)=> service.status === 'en_sitio').length;
@@ -17,7 +18,7 @@ export default async function GridStatsSupervisor({ userRole }: Props) {
     const  revServices = services.filter((service)=> service.status === 'en_revision').length;
 
   return (
-    <section className="grid grid-cols-2 md:grid-cols-2 gap-4 lg:grid-cols-4">
+    <section className='grid grid-cols-4 gap-4'>
       <CardsStats 
         title="Asignados"
         description="Servicios asignados"

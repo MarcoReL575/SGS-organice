@@ -132,14 +132,14 @@ export default function FormService({ engineers, clients, sites, service }: Prop
 
         <FormSubmit>
             {
-                service?.id === 'crear'
+                service?.id 
                     ?   <>
-                            <IconCheck />
-                            Crear servicio
-                        </>
-                    :   <>
                             <IconEdit />
                             Editar servicio
+                        </>
+                    :   <>
+                            <IconCheck />
+                            Crear servicio
                         </>
             }
         </FormSubmit>
