@@ -7,7 +7,7 @@ import Link from "next/link"
 
 const menuItems = {
   admin: [
-    { title: "Home", url: "/dashboard/home", icon: IconUserCircle , role: 'administrador' },
+    { title: "Dashboard", url: "/dashboard/home", icon: IconUserCircle , role: 'administrador' },
     { title: "Usuarios", url: "/dashboard/usuarios", icon: IconUserCircle, role: 'administrador' },
     { title: "Clientes", url: "/dashboard/clientes", icon: IconUserCircle, role: 'administrador'  },
   ],
