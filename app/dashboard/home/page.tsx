@@ -4,7 +4,11 @@ import { requireAuth } from "@/src/lib/session";
 import { optionRoles } from "@/src/shared/db/optionRoles";
 import { Suspense } from "react";
 
-async function HomePageContent() {
+interface Props {
+  searchParams?: Promise<{ month?: string; year?: string }>;
+}
+
+async function HomePageContent({ searchParams }: Props) {
   const { user } = await requireAuth();
   const role = optionRoles.find((option)=> option.value === user.role);
 
@@ -18,19 +22,19 @@ async function HomePageContent() {
       </header>
       <main className="space-y-8">
         {
-          user.role === 'supervisor' && <SectionDashboardSupervisor userRole={user.role as Role} />
+          user.role === 'supervisor' && <SectionDashboardSupervisor userRole={user.role as Role} searchParams={searchParams} />
         }
       </main>
     </>
   )
 }
 
-export default async function HomePage() {
+export default async function HomePage({ searchParams }: Props) {
 
   return (
     <>
       <Suspense>
-        <HomePageContent />
+        <HomePageContent searchParams={searchParams} />
       </Suspense>
     </>
   )

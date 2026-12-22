@@ -6,9 +6,10 @@ import SectionNextServices from './SectionNextServices';
 
 interface Props {
     userRole: Role; 
+    searchParams?: Promise<{ month?: string; year?: string }>;
 }
 
-export default async function SectionDashboardSupervisor({ userRole }: Props) {
+export default async function SectionDashboardSupervisor({ userRole, searchParams }: Props) {
 
     const [{services: revServices}, {services: nextServices}] = await Promise.all([
         servicioService.getRevLastServices(userRole), 
@@ -17,7 +18,7 @@ export default async function SectionDashboardSupervisor({ userRole }: Props) {
 
   return (
     <>
-        <GridStatsSupervisor userRole={userRole} />
+        <GridStatsSupervisor userRole={userRole} searchParams={searchParams} />
         <div className="grid grid-cols-2 gap-4">
             <SectionRevServices services={revServices} />
             <SectionNextServices nextServices={nextServices} />

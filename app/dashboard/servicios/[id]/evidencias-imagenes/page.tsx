@@ -2,7 +2,6 @@ import GridImagesSubmitted from '@/src/features/services/components/GridImagesSu
 import { servicioService } from '@/src/features/services/services/servicioService';
 import ButtonBack from '@/src/shared/components/ButtonBack'
 import UploadThing from '@/src/shared/components/uploadThing/UploadThing';
-import { UploadDropzone } from '@/src/utils/uploadthing';
 import { Suspense } from 'react'
 
 interface Props {

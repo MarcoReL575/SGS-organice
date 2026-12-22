@@ -8,6 +8,7 @@ import { serviceEvidences } from "@/src/db/schema/service-evidences";
 export interface IServicioRepository {
     addService(service: ServicioInsert): Promise< void >;
     selectCurrentServices(): Promise<ServiceInfo[]>;
+    selectAllServices(from?: Date, to?: Date): Promise<ServiceInfo[]>;
     selectCurrentLastServices(limit: number): Promise<ServiceInfo[]>;
     selectService(serviceId: string): Promise<ServicioSelect>;
     setService(serviceId: string, service: ServicioInsert): Promise<void>;
@@ -85,7 +86,53 @@ class ServicioRepository implements IServicioRepository {
         return service;
     }
 
+    async selectAllServices(from?: Date, to?: Date): Promise< ServiceInfo[] > {
+        const whereClause = from && to
+            ?   {
+                    scheduledAt: {
+                        gte: from,
+                        lt: to,
+                    },
+                }
+            : undefined;
+        const service = await db.query.services.findMany({
+            with: {
+                client: {
+                    columns: {
+                        name: true,
+                    },
+                },
+                site: {
+                    columns: {
+                        name: true,
+                        status: true,
+                        street: true,
+                        state: true,
+                        city: true,
+                        postalCode: true,
+                        affiliationNumber: true,
+                        exteriorNumber: true,
+                        createdAt: true
+                    }
+                },
+                engenieer: {
+                    columns: {
+                        name: true
+                    }
+                }
+            },
+            where: whereClause,
+            orderBy: {
+                isActive: 'asc',
+                scheduledAt: "asc"
+            },
+        });
+        return service;
+    }
+
     async selectCurrentLastServices(limit: number): Promise<ServiceInfo[]> {
+        const startOfToday = new Date();
+        startOfToday.setHours(0, 0, 0, 0);
         const service = await db.query.services.findMany({
             with: {
                 client: {
@@ -114,7 +161,7 @@ class ServicioRepository implements IServicioRepository {
             },
             where: {
                 scheduledAt: {
-                    gte: new Date()
+                    eq: startOfToday
                 },
                 status: {
                     notIn: ['finalizado', 'en_revision']
@@ -340,10 +387,7 @@ class ServicioRepository implements IServicioRepository {
             },
            where: {
                 status: {
-                    in: ["en_revision", "finalizado"],
-                },
-                scheduledAt: {
-                    gte: new Date(),
+                    in: ["en_revision"],
                 },
             },
             orderBy: {

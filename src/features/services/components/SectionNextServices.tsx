@@ -15,7 +15,9 @@ export default function SectionNextServices({ nextServices }: Props) {
                 ?   nextServices.map((service)=> (        
                         <CardRevServices key={service.id} service={service} />
                     ))
-                :   <div className='flex items-center justify-center font-semibold text-gray-500'>Por ahora no hay servicios en revisión</div>
+                :   <div className='flex items-center justify-center font-semibold text-gray-500'>
+                        No hay servicios asignados para el día de hoy
+                    </div>
         }
         <div className='flex items-center justify-end'>
             <Link href={'http://localhost:3000/dashboard/servicios'} className='text-blue-600  border-b w-fit '>

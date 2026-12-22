@@ -1,14 +1,12 @@
 "use client";
 
 import { submitImagesAction } from "@/src/features/services/actions/submitImagesAction";
-import GridImagesSubmitted from "@/src/features/services/components/GridImagesSubmitted";
-import { useUploadThing } from "@/src/utils/uploadthing";
-import { UploadButton, UploadDropzone } from "@/src/utils/uploadthing";
+import { UploadDropzone } from "@/src/utils/uploadthing";
 import { IconX } from "@tabler/icons-react";
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useEffect, useMemo, useState } from "react";
 import toast from "react-hot-toast";
-
 
 interface Props {
     mode?: string 
@@ -16,37 +14,46 @@ interface Props {
 }
 
 export default function UploadThing({ mode, serviceId }: Props) {
+    const router = useRouter();
     const MAX_IMAGES = mode === 'perfil' ? 1 : 10
     const [files, setFiles] = useState<File[]>([]);
-    const [uploadedUrls, setUploadedUrls] = useState<string[]>([]);
-
-    const { startUpload } = useUploadThing("imageUploader");
 
     // Vista previa de los archivos seleccionados
-    const previews = files.map((file) => ({
-        file,
-        url: URL.createObjectURL(file),
-    }));
+    const previews = useMemo(()=> (
+        files.map((file) => ({
+            file,
+            url: URL.createObjectURL(file),
+        }))
+    ), [files]);
+
+    useEffect(()=> {
+        return ()=> previews.forEach((p)=> URL.revokeObjectURL(p.url))
+    }, [previews])
 
     const removeImage = (index: number) => {
-        URL.revokeObjectURL(previews[index].url);
         setFiles((prev) => prev.filter((_, i) => i !== index));
     };
 
     const clearPreviews = () => {
-        previews.forEach((p) => URL.revokeObjectURL(p.url));
         setFiles([]);
     };
 
     const handleSubmitImages = async(urls: string[])=> {
-        const { success, message } = await submitImagesAction(uploadedUrls, serviceId);
+        if (!urls.length) {
+            toast.error("No se recibieron URLs de las imágenes subidas");
+            return;
+        }
+
+        const { success, message } = await submitImagesAction(urls, serviceId);
         if(!success) {
-            toast.error(message)
+            toast.error(message);
+            return;
         }
 
         if(success) {
             toast.success(message);
             clearPreviews();
+            router.refresh();
         }
     }
 
@@ -72,9 +79,8 @@ export default function UploadThing({ mode, serviceId }: Props) {
                     setFiles(selected);
                 }}
                 onClientUploadComplete={(res) => {
-                    const urls = res.map((r) => r.ufsUrl)
-                    setUploadedUrls(urls);
-                    handleSubmitImages(urls);
+                    const urls = res.map((r) => r.ufsUrl).filter(Boolean)
+                    void handleSubmitImages(urls);
                 }}
                 onUploadError={(error: Error) => {
                     toast.error(`ERROR! ${error.message}`);
