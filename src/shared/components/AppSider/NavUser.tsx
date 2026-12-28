@@ -33,7 +33,7 @@ export function NavUser({ user }: Props) {
   }
 
   return (
-    <SidebarMenu className="w-fit border rounded-lg ">
+    <SidebarMenu className="w-fit border rounded-lg bg-white">
       <SidebarMenuItem>
         <DropdownMenu>
           <DropdownMenuTrigger render={
@@ -55,7 +55,7 @@ export function NavUser({ user }: Props) {
           } />
 
           <DropdownMenuContent
-            className="w-(--radix-dropdown-menu-trigger-width) min-w-56 rounded-lg"
+            className="w-(--radix-dropdown-menu-trigger-width) min-w-56 rounded-lg bg-white/90"
             side={isMobile ? "bottom" : "right"}
             align="end"
             sideOffset={4}

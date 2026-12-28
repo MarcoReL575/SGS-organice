@@ -67,11 +67,22 @@ class ServicioService {
         }
     }
 
+    async getCurrentAllServices(userRole: Role, from?: Date, to?: Date) {
+        if( userRole !== 'supervisor') return { success: false, message: 'El usuario no tiene los permisos necesarios', services: {} as ServiceInfo[] }
+
+        try {
+            const services = await this.servicioRepository.selectAllServices(from, to);
+            return { success: true, message: '',  services}
+        } catch (error) {
+            return { success: false, message: 'Hubo un error al consultar los servicios', services: [] as ServiceInfo[] }
+        }
+    }
+
     async getCurrentLastServices(userRole: Role) {
         if( userRole !== 'supervisor') return { success: false, message: 'El usuario no tiene los permisos necesarios', services: {} as ServiceInfo[] }
 
         try {
-            const services = await this.servicioRepository.selectCurrentServices(5);
+            const services = await this.servicioRepository.selectCurrentLastServices(5);
             return { success: true, message: '',  services}
         } catch (error) {
             return { success: false, message: 'Hubo un error al consultar los servicios', services: [] as ServiceInfo[] }

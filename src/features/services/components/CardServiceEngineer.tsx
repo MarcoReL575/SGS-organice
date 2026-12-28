@@ -39,7 +39,7 @@ export default async function CardServiceEngineer({ service }: Props) {
     const statusRev = service.status === 'asignado' || service.status === 'en_transito' || service.status === 'en_sitio'
 
   return (
-    <div className='border-2 rounded-lg p-4 space-y-4 shadow-2xl text-sm'>
+    <div className='border-2 rounded-lg p-4 space-y-4 shadow-2xl text-sm flex flex-col items-center justify-between'>
         <div className='flex items-center justify-between font-bold text-lg'>
             <h2 className=''>{service.client?.name}</h2>
             <h3> Id: {service.site?.affiliationNumber}</h3>
@@ -47,7 +47,7 @@ export default async function CardServiceEngineer({ service }: Props) {
                 { closeService && statusRev &&  <ButtonFinishService  serviceId={service.id} />}
             </div>
         </div>
-       <div className='flex gap-x-4'>
+        <div className='flex gap-x-4 w-full'>
             <div className='border w-1/2 p-2 rounded-lg'>
                 <p className='font-semibold'>Tipo de servico:</p>
                 <p>{serviceType?.label}</p>
@@ -59,19 +59,19 @@ export default async function CardServiceEngineer({ service }: Props) {
                     <p className='border p-2 rounded-lg'>Hora: {format(service.scheduledAt, 'HH:mm')} hrs</p>
                 </div>
             </div>
-       </div>
+        </div>
         <div className='border p-2 rounded-lg'>
-            <p className='flex gap-x-2 items-center font-semibold justify-center w-full'>
-                Datos del sitio: 
+            <p className='flex gap-x-2 items-center font-semibold w-full'>
                 <IconMapPin />
+                Datos del sitio: 
             </p>
-            <div>
+            <div className='text-center'>
                 <p>{service.site?.name}</p>
                 <p>Calle: {service.site?.street}, #{service.site?.exteriorNumber}, CP:{service.site?.postalCode}.</p>
                 <p>{service.site?.city}, {state?.nombre}.</p>
             </div>
         </div>
-        <div className='flex items-center justify-between gap-4'>
+        <div className='flex items-center justify-between gap-4 w-full'>
             <div className='w-1/2'>
                 {
                     statusRev && <SelectStatusServiceEngineer serviceId={service.id} currentStatusOption={service.status} />
