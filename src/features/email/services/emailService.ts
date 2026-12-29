@@ -71,6 +71,15 @@ class EmailService {
         }
     };
 
+    async expirePendingInvitations(email: string) {
+        try {
+            await this.emailRespository.setExpiredInvitations(email);
+            return { success: true, message: '' }
+        } catch (error) {
+            return { success: false, message: 'No se pudo actualizar la invitación anterior' }
+        }
+    }
+
     async sendEmailInvitation(invitation: InvitationSelect) {
         try {
             await sendInvitationEmail({

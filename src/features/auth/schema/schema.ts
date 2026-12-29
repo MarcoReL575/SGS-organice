@@ -19,7 +19,7 @@ export const createUserSchema = z.object({
 
 export const createPasswordUserSchema = z.object({
     email: z.email({ message: 'Debes de ingresar un correo válido' }).min(2, { message: 'El correo no puede ir vacío' }),
-    password: z.string().min(5, { message: 'La contraseña debe de tener al menos 6 caracteres' }),
+    password: z.string().min(6, { message: 'La contraseña debe de tener al menos 6 caracteres' }),
     confirmPassword: z.string()
 }).refine((data)=> data.password === data.confirmPassword, {
     message: 'Las contraseñas no coinciden',

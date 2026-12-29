@@ -8,6 +8,7 @@ export interface IEmailRespository {
     selectInvitationByToken(token:string): Promise<InvitationSelect>;
     insertInvitation(invitation: InvitationInsert): Promise<InvitationSelect>;
     deleteInvitation(invitationId: string): Promise<void>;
+    setExpiredInvitations(email: string): Promise<void>;
 }
 
 class EmailRespository implements IEmailRespository{
@@ -51,6 +52,18 @@ class EmailRespository implements IEmailRespository{
         await db
             .delete(invitations)
             .where(eq(invitations.id, invitationId))
+    }
+
+    async setExpiredInvitations(email: string): Promise<void> {
+        await db
+            .update(invitations)
+            .set({
+                status: 'expired'
+            })
+            .where(and(
+                eq(invitations.email, email),
+                eq(invitations.status, 'pending')
+            ))
     }
 }
 

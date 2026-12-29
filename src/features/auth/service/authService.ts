@@ -99,33 +99,51 @@ class AuthService {
         }
     }
 
+    // Valida que el token exista, siga pendiente y no haya pasado su fecha de vencimiento
     async getInvitationByToken(token: string) {
         try {
             const invitation = await this.authRepository.selectInvitationByToken(token);
+            if(!invitation) {
+                return { success: false, message: 'El enlace de invitación no es válido', invitation: {} as InvitationSelect }
+            }
+            if(invitation.status === 'used') {
+                return { success: false, message: 'Esta invitación ya fue utilizada', invitation: {} as InvitationSelect }
+            }
+            if(invitation.status === 'cancelled') {
+                return { success: false, message: 'Esta invitación fue cancelada', invitation: {} as InvitationSelect }
+            }
+            if(invitation.status === 'expired' || invitation.expiresAt <= new Date()) {
+                return { success: false, message: 'Esta invitación ya expiró, contacta con la persona que te está llevando el seguimiento para que genere una nueva', invitation: {} as InvitationSelect }
+            }
             return { success: true, message: '', invitation }
         } catch (error) {
-            return { success: false, message: 'El correo no cuenta con una invitación', invitation: {} as InvitationSelect }
+            return { success: false, message: 'El enlace de invitación no es válido', invitation: {} as InvitationSelect }
         }
     }
 
-    async insertInvitationPasswordUser(email: string, password: string ) {
-        try {
-            // Verificamos que el usuario ya haya sido dado de alta en la base de datos por un admin
-            const { success, user, message } = await this.userExists(email);
-            if(!success) {
-                return { success, message }
-            }
+    // El usuario se identifica solo por el token de la invitación, nunca por un email enviado desde el cliente
+    async acceptInvitation(token: string, password: string) {
+        const { success, message, invitation } = await this.getInvitationByToken(token);
+        if(!success) return { success, message }
 
-            // Insertamos el password del usuario 
-            await this.authRepository.registerPasswordInvitationUser(email, password, user.id);
-            
-            // Actualizamos el estado del usuario (marcamos el email como verificado)
-            await this.authRepository.setStatuVerifiedEmail(user.id);
-            
+        if(password.length < 6) return { success: false, message: 'La contraseña debe de tener al menos 6 caracteres' }
+
+        try {
+            const invitedUser = invitation.userId
+                ?   await this.authRepository.selectUserById(invitation.userId)
+                :   undefined;
+
+            // El usuario debe seguir activo y no tener una contraseña creada
+            if(!invitedUser?.isActive) return { success: false, message: 'El usuario no existe o fue dado de baja' }
+            if(invitedUser.emailVerified) return { success: false, message: 'Esta invitación ya fue utilizada' }
+
+            await this.authRepository.registerPasswordInvitationUser(invitedUser.email, password, invitedUser.id);
+            await this.authRepository.setStatuVerifiedEmail(invitedUser.id);
+
             // Invalidamos el token para que la invitación sea de un solo uso
-            await this.authRepository.setToInvitationUsed(user.id);
-            
-            return { success: true, message: 'La password ha sido creada' }
+            await this.authRepository.setToInvitationUsed(invitedUser.id);
+
+            return { success: true, message: 'La password ha sido creada, ya puedes iniciar sesión' }
         } catch (error) {
             console.error({error})
             return { success: false, message: 'Hubo un error al crear tu password' }

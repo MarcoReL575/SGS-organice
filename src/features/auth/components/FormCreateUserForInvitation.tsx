@@ -27,7 +27,7 @@ export default function FormCreateUserForInvitation({ token, invitation }: Props
     const handleCreatePassword = async(data: CreatePasswordUserType)=> {
         setLoading(true);
         
-        const { success, message } = await createPasswordUserInvitationAction(data.email, data.password);
+        const { success, message } = await createPasswordUserInvitationAction(token, data.password);
 
         if(!success) {
             setLoading(false);
@@ -38,7 +38,7 @@ export default function FormCreateUserForInvitation({ token, invitation }: Props
         if(success) {
             setLoading(false);
             toast.success(message);
-            router.push('/dashboard/home');
+            router.push('/auth/login');
         }
     }
 
@@ -48,7 +48,7 @@ export default function FormCreateUserForInvitation({ token, invitation }: Props
         onSubmit={handleSubmit(handleCreatePassword)}
     >
         <FormLabel>Correo</FormLabel>
-        <FormInput {...register('email')} type='email' value={invitation.email} />
+        <FormInput {...register('email')} type='email' value={invitation.email} readOnly />
         {errors.email && <FormError>{errors.email.message}</FormError>}
 
         <FormLabel>Crea una contraseña</FormLabel>

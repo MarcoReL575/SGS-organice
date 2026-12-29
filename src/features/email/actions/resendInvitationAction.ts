@@ -13,10 +13,14 @@ export async function resendInvitationAction (email:string) {
     const { user: currentUser } = await authService.userExists(email);
     const { success, message, invitation: currentInvitation } = await authService.getInvitationsByUser(email);
 
-    // Si ya existe una invitación pendiente, no se puede enviar una nueva
-    if(currentInvitation?.status === 'pending') {
+    // Si ya existe una invitación pendiente y vigente, no se puede enviar una nueva
+    if(currentInvitation?.status === 'pending' && currentInvitation.expiresAt > new Date()) {
         return { success: false, message: 'El usuario ya tiene una invitación pendiente, no se pude reenviar una nueva' }
     }
+
+    // Las invitaciones pendientes que ya pasaron su fecha se marcan como expiradas
+    const { success: successExpire, message: messageExpire } = await emailService.expirePendingInvitations(email);
+    if(!successExpire) return { success: false, message: messageExpire }
 
     // Si la petición expiró, o se se usó pero el usuario no pudo crear su usuario
     // o si hubo un error y no se creo una invitación cuando se creo al usuario enviamos una invitación
@@ -38,5 +42,5 @@ export async function resendInvitationAction (email:string) {
     if(!successSendEmail) {
         return { success: false, message: messageSendEmail }
     }
-    return { success: true, message: 'Usuario creado, invitación enviada' }
+    return { success: true, message: 'Invitación reenviada' }
 }
