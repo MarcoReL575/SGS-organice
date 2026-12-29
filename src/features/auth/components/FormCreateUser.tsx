@@ -6,7 +6,6 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { CreateUser } from '../types/types';
 import { createUserSchema } from '../schema/schema';
-import { v4 as uuidv4 } from'uuid'
 import { Role } from '../lib/session';
 import toast from 'react-hot-toast';
 import { useRouter } from 'next/navigation';
@@ -25,8 +24,6 @@ export default function FormCreateUser() {
             email: data.email,
             role: data.role as Role,
             name: data.name,
-            token: uuidv4(),
-            expiresAt:  new Date(Date.now() + 60 * 60 * 1000),
         }
         const { success, message } = await createInvitatioAction(invitationData);
         if(!success) {

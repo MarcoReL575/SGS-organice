@@ -1,15 +1,23 @@
 'use server'
+import { v4 as uuidv4 } from 'uuid'
 
 import { requireAuth } from "@/src/lib/session"
 import { authService } from "../../auth/service/authService";
 import { emailService } from "../services/emailService";
 import { Invitation } from "../types/types";
 
-export async function createInvitatioAction(invitation: Invitation) {
+export async function createInvitatioAction(invitationInfo: Pick<Invitation, 'name' | 'email' | 'role'>) {
     const { user } = await requireAuth();
 
     if(user.role !== "admin") {
         return { success: false, message: 'El usuario no tiene los permisos requeridos' }
+    }
+
+    // El token y la fecha de vencimiento se generan en el servidor
+    const invitation: Invitation = {
+        ...invitationInfo,
+        token: uuidv4(),
+        expiresAt: new Date(Date.now() + 60 * 60 * 1000),
     }
 
     const infoUser = {

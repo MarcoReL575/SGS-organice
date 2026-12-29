@@ -21,31 +21,13 @@ async function InvitationContent({ searchParams }: Props) {
     )
   }
 
-  const { invitation } = await authService.getInvitationByToken(token);
+  const { success, message, invitation } = await authService.getInvitationByToken(token);
 
-  if(invitation.status === 'used') {
-    return (
-      <div className='flex flex-col h-dvh items-center justify-center'>
-        <h1 className='text-3xl font-semibold'>Lo sentimos, tuvimos un problema al procesar la solicitud</h1>
-        <p className='text-xl text-gray-500'>...Esta solicitud ya fue utilizada.</p>
-      </div>
-    )
-  }
-
-  if(invitation.status === 'cancelled') {
+  if(!success) {
     return (
       <div className='container mx-auto py-10 space-y-5 text-center'>
         <h1 className='text-3xl font-semibold'>Lo sentimos, tuvimos un problema al procesar la solicitud</h1>
-        <p className='text-xl text-gray-500'>...Esta solicitud fue cancelada.</p>
-      </div>
-    )
-  }
-
-  if(invitation.status === 'expired') {
-    return (
-      <div className='container mx-auto py-10 space-y-5 text-center'>
-        <h1 className='text-3xl font-semibold'>Lo sentimos, tuvimos un problema al procesar la solicitud</h1>
-        <p className='text-xl text-gray-500'>...Esta solicitud ya expiró, contacta con la persona que te esta llevando el seguimiento para que genere una nueva solicitud.</p>
+        <p className='text-xl text-gray-500'>{message}</p>
       </div>
     )
   }
