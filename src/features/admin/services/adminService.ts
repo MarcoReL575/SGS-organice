@@ -1,5 +1,5 @@
 import { Role } from "../../auth/lib/session";
-import { AdminStats, ServicesPeriod } from "../types/adminTypes";
+import { AdminStats, InvitationToAttend, ServicesPeriod } from "../types/adminTypes";
 import { adminRepository, IAdminRepository } from "./adminRepository";
 
 const emptyStats: AdminStats = {
@@ -15,18 +15,21 @@ class AdminService {
     ) {}
 
     async getDashboardStats(userRole: Role, period: ServicesPeriod) {
-        if(userRole !== 'admin') return { success: false, message: 'El usuario no tiene los permisos necesarios', stats: emptyStats }
+        if(userRole !== 'admin') return { success: false, message: 'El usuario no tiene los permisos necesarios', stats: emptyStats, invitations: [] as InvitationToAttend[] }
 
         try {
-            const [users, invitations, clients, services] = await Promise.all([
+            const [users, invitationsList, clients, services] = await Promise.all([
                 this.adminRepository.countActiveUsersByRole(),
-                this.adminRepository.countInvitations(),
+                this.adminRepository.selectInvitationsToAttend(),
                 this.adminRepository.countActiveClients(),
                 this.adminRepository.countServicesByStatus(period),
             ]);
-            return { success: true, message: '', stats: { users, invitations, clients, services } }
+            const expired = invitationsList.filter((invitation) => invitation.isExpired).length;
+            const invitations = { pending: invitationsList.length - expired, expired };
+
+            return { success: true, message: '', stats: { users, invitations, clients, services }, invitations: invitationsList }
         } catch (error) {
-            return { success: false, message: 'Hubo un error al obtener las estadísticas', stats: emptyStats }
+            return { success: false, message: 'Hubo un error al obtener las estadísticas', stats: emptyStats, invitations: [] as InvitationToAttend[] }
         }
     }
 }

@@ -18,6 +18,16 @@ export type AdminStats = {
     };
 }
 
+export type InvitationToAttend = {
+    id: string;
+    email: string;
+    name: string;
+    role: "supervisor" | "ingeniero" | "admin";
+    createdAt: Date;
+    expiresAt: Date;
+    isExpired: boolean;
+}
+
 export type ServicesPeriod = {
     from?: Date;
     to?: Date;

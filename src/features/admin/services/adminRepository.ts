@@ -1,11 +1,11 @@
 import { db } from "@/src";
 import { clients, clientSites, invitations, services, user } from "@/src/db";
-import { and, count, eq, gt, gte, lt, lte, sql, SQL } from "drizzle-orm";
-import { AdminStats, ServicesPeriod } from "../types/adminTypes";
+import { and, count, desc, eq, gte, inArray, lt, sql, SQL } from "drizzle-orm";
+import { AdminStats, InvitationToAttend, ServicesPeriod } from "../types/adminTypes";
 
 export interface IAdminRepository {
     countActiveUsersByRole(): Promise<AdminStats['users']>;
-    countInvitations(): Promise<AdminStats['invitations']>;
+    selectInvitationsToAttend(): Promise<InvitationToAttend[]>;
     countActiveClients(): Promise<AdminStats['clients']>;
     countServicesByStatus(period: ServicesPeriod): Promise<AdminStats['services']>;
 }
@@ -26,15 +26,34 @@ class AdminRepository implements IAdminRepository {
         }
     }
 
-    async countInvitations(): Promise<AdminStats['invitations']> {
-        const now = new Date();
-        const [pending, expiredByDate, expiredByStatus] = await Promise.all([
-            db.$count(invitations, and(eq(invitations.status, 'pending'), gt(invitations.expiresAt, now))),
-            db.$count(invitations, and(eq(invitations.status, 'pending'), lte(invitations.expiresAt, now))),
-            db.$count(invitations, eq(invitations.status, 'expired')),
-        ]);
+    // Solo la invitación más reciente de cada usuario activo que aún no ha creado su contraseña
+    async selectInvitationsToAttend(): Promise<InvitationToAttend[]> {
+        const rows = await db
+            .select({
+                id: invitations.id,
+                email: invitations.email,
+                name: user.name,
+                role: invitations.role,
+                status: invitations.status,
+                createdAt: invitations.createdAt,
+                expiresAt: invitations.expiresAt,
+            })
+            .from(invitations)
+            .innerJoin(user, eq(invitations.userId, user.id))
+            .where(and(
+                inArray(invitations.status, ['pending', 'expired']),
+                eq(user.emailVerified, false),
+                eq(user.isActive, true),
+            ))
+            .orderBy(desc(invitations.createdAt))
 
-        return { pending, expired: expiredByDate + expiredByStatus }
+        const now = new Date();
+        const latestByEmail = new Map<string, InvitationToAttend>();
+        for(const { status, ...row } of rows) {
+            if(latestByEmail.has(row.email)) continue;
+            latestByEmail.set(row.email, { ...row, isExpired: status === 'expired' || row.expiresAt <= now });
+        }
+        return [...latestByEmail.values()];
     }
 
     async countActiveClients(): Promise<AdminStats['clients']> {

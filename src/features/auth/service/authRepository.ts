@@ -115,6 +115,7 @@ class AuthRepository implements IAuthRepository {
             .select()
             .from(invitations)
             .where(eq(invitations.email, email))
+            .orderBy(desc(invitations.createdAt))
         return invitationsUser;
     }
 

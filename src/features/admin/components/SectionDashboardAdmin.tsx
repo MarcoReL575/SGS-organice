@@ -5,6 +5,7 @@ import CardsStats from '../../services/components/CardsStats';
 import FilterSelectMonth from '../../services/components/FilterSelectMonth';
 import { getPeriodFilter } from '../../services/helper/getPeriodFilter';
 import { getLastFiveYears } from '../../services/helper/getLastFiveYears';
+import SectionInvitationsToAttend from './SectionInvitationsToAttend';
 
 interface Props {
     userRole: Role;
@@ -18,7 +19,7 @@ export default async function SectionDashboardAdmin({ userRole, searchParams }: 
         resolvedParams.year
     );
 
-    const { success, message, stats } = await adminService.getDashboardStats(userRole, {
+    const { success, message, stats, invitations: invitationsList } = await adminService.getDashboardStats(userRole, {
         from: range?.from,
         to: range?.to,
         monthOnlyIndex,
@@ -66,6 +67,7 @@ export default async function SectionDashboardAdmin({ userRole, searchParams }: 
                     icon={<IconClipboardList size={30}/>}
                 />
             </section>
+            <SectionInvitationsToAttend invitations={invitationsList} />
         </>
     )
 }
